@@ -42,6 +42,14 @@
       );
     const documentBorder = frame.borderTopWidth;
     const documentBackground = frame.backgroundColor;
+    const editorShell = editor.closest(".ui-markdown-composer__editor")!;
+    const editorSurface = editor.closest(".cm-editor")!;
+    expect(getComputedStyle(editorShell).backgroundColor).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
+    expect(getComputedStyle(editorSurface).backgroundColor).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
     await userEvent.click(
       canvas.getByRole("button", { name: "Switch presentation" }),
     );

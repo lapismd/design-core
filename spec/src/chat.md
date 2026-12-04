@@ -111,6 +111,8 @@ The composer MUST disable Mira's line-number extension through `lineNumbers=fals
 The document editor host MUST honor `--ui-markdown-composer-document-min-height`
 (default `6rem`) independently of framed height, without overriding Mira content
 styles.
+The embedded Mira shell and editor MUST be transparent so the composer body
+provides a single input surface in both colour schemes.
 The shell owns its compact outer editor inset (0.25rem in Document, 0.5rem in
 Classic) and bounds the Classic scroll viewport without overriding content styles.
 
