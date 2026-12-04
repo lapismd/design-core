@@ -322,6 +322,12 @@ contracts, `KanbanActivityView`, timeline projection and explicit anchor
 resolution; the workspace barrel remains excluded (DC-WS-086, DC-WS-087,
 DC-WS-088, DC-WS-089).
 
+## Compatible dependency refresh
+
+The dependency lock MUST resolve patched `minimatch` and `ws` versions within
+the existing registry ranges. The production and development audit gates
+continue to apply to the resolved graphs.
+
 ## Version preparation
 
 Version PR authentication follows DC-TOOL-006 while preserving the existing
