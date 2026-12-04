@@ -21,6 +21,9 @@ Manifest, peer and integrity facts SHA256: `82c9f9b74449becf9e82ce2650ff0d25c89c
 
 Source package version: `0.13.8` (`@lapismd/design-core`).
 
+The dependency lock uses in-range patches for minimatch and ws. Package
+exports, browser targets, and the published dependency ranges are unchanged.
+
 DC-TOOL-006 places the pinned shared version-runtime guard before App minting
 on the existing canonical-main version path. Its source-owned qualification
 data preserves Node24 and CLI3. The source-owned root-package recipe carries
