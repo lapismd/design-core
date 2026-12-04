@@ -30,6 +30,8 @@
   max-height: inherit;
 }
 .ui-markdown-composer__editor.mira {
+  --mira-editor-background: transparent;
+  background: transparent;
   min-height: var(--ui-markdown-composer-min-height, 6rem);
   height: auto;
   border: 0;
