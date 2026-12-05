@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.13.9
+
+### Patch Changes
+
+- [#103](https://github.com/lapismd/design-core/pull/103) [`a91862d`](https://github.com/lapismd/design-core/commit/a91862d68e1254bbec944c8b1bb7c620018a29dc) Thanks [@stevejuma](https://github.com/stevejuma)! - Give Settings search highlights the full width of grouped rows and add space on all four sides of custom settings without shifting their content.
+
 ## 0.13.8
 
 ### Patch Changes
