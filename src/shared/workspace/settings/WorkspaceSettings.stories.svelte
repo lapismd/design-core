@@ -1015,6 +1015,14 @@
         '[data-setting-id="appearence.accentColor"]',
       );
       expect(target).toHaveClass("ui-workspace-settings__search-hit");
+      if (!target?.parentElement) throw new Error("Expected a settings group");
+      const row = target.getBoundingClientRect();
+      const group = target.parentElement.getBoundingClientRect();
+      const highlight = getComputedStyle(target, "::before");
+      expect(row.left + parseFloat(highlight.left)).toBeCloseTo(group.left);
+      expect(row.right - parseFloat(highlight.right)).toBeCloseTo(group.right);
+      expect(highlight.top).toBe("0px");
+      expect(highlight.bottom).toBe("0px");
     });
     await waitFor(
       () => expect(target).not.toHaveClass("ui-workspace-settings__search-hit"),
@@ -1052,11 +1060,16 @@
         "community.spellcheck",
       ),
     );
-    await waitFor(() =>
-      expect(
-        canvasElement.querySelector('[data-setting-id="community.spellcheck"]'),
-      ).toHaveClass("ui-workspace-settings__search-hit"),
-    );
+    await waitFor(() => {
+      const target = canvasElement.querySelector(
+        '[data-setting-id="community.spellcheck"]',
+      );
+      expect(target).toHaveClass("ui-workspace-settings__search-hit");
+      if (!target) throw new Error("Expected a custom settings target");
+      const highlight = getComputedStyle(target, "::before");
+      for (const edge of ["top", "right", "bottom", "left"] as const)
+        expect(parseFloat(highlight[edge])).toBeLessThanOrEqual(-8);
+    });
   }}
 >
   {#snippet template()}
