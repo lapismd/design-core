@@ -83,9 +83,21 @@ describe("workspace settings action hover", () => {
     );
   });
 
-  it("insets the search-hit wash so the row reads with horizontal padding", () => {
-    expect(css).toMatch(
-      /\.ui-workspace-setting-item\.ui-workspace-settings__search-hit,[\s\S]*?margin-inline:\s*-0\.75rem;[\s\S]*?padding-inline:\s*0\.75rem;/,
+  it("paints the search highlight outside custom targets and across grouped rows", () => {
+    const custom = css.match(
+      /^\.ui-workspace-settings__search-hit::before \{([^}]+)\}/m,
+    )?.[1];
+    expect(custom).toContain("position: absolute;");
+    expect(custom).toContain("inset-block: -0.5rem;");
+    expect(custom).toContain("inset-inline: -1rem;");
+    expect(custom).toContain("pointer-events: none;");
+
+    const grouped = css.match(
+      /^\.ui-workspace-settings__schema-body\s*> :is\(\s*\.ui-workspace-setting-item,\s*\.ui-workspace-settings__schema-section\s*\)\.ui-workspace-settings__search-hit::before \{([^}]+)\}/m,
+    )?.[1];
+    expect(grouped).toContain("inset-block: 0;");
+    expect(grouped).toContain(
+      "inset-inline: calc(-1 * var(--_settings-row-gutter));",
     );
   });
 
