@@ -1011,7 +1011,8 @@ button.ui-workspace-copyable-value[data-ui-component="button"]:focus-visible {
 .ui-workspace-settings__search-hit::before {
   position: absolute;
   z-index: -1;
-  inset: -0.5rem;
+  inset-block: -0.5rem;
+  inset-inline: -1rem;
   border-radius: var(--ui-workspace-radius-medium);
   background: color-mix(
     in srgb,

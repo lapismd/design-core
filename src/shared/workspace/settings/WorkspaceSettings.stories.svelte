@@ -1067,8 +1067,10 @@
       expect(target).toHaveClass("ui-workspace-settings__search-hit");
       if (!target) throw new Error("Expected a custom settings target");
       const highlight = getComputedStyle(target, "::before");
-      for (const edge of ["top", "right", "bottom", "left"] as const)
-        expect(parseFloat(highlight[edge])).toBeLessThanOrEqual(-8);
+      expect(highlight.top).toBe("-8px");
+      expect(highlight.bottom).toBe("-8px");
+      expect(highlight.left).toBe("-16px");
+      expect(highlight.right).toBe("-16px");
     });
   }}
 >
