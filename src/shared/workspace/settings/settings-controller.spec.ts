@@ -300,6 +300,36 @@ describe("WorkspaceSettingsController", () => {
     expect(controller.get("ribbon")).toBe(false);
   });
 
+  it("resolves unregistered option sources through a host fallback", async () => {
+    const schema = new ConfigurationSchema(new WorkspaceSettingsController({}));
+    const registry = schema.optionSources;
+    await expect(
+      registry.load("plugin.folders", { settingId: "a" }),
+    ).rejects.toThrow("Unknown configuration option source");
+    const dispose = registry.setFallback((id, context) =>
+      id === "plugin.folders"
+        ? [{ value: `${context.query ?? ""}/notes`, label: "Notes" }]
+        : undefined,
+    );
+    await expect(
+      registry.load("plugin.folders", { settingId: "a", query: "x" }),
+    ).resolves.toEqual([{ value: "x/notes", label: "Notes" }]);
+    registry.register({
+      id: "own",
+      load: () => [{ value: "own", label: "Own" }],
+    });
+    await expect(registry.load("own", { settingId: "a" })).resolves.toEqual([
+      { value: "own", label: "Own" },
+    ]);
+    await expect(registry.load("other", { settingId: "a" })).rejects.toThrow(
+      "Unknown configuration option source",
+    );
+    dispose();
+    await expect(
+      registry.load("plugin.folders", { settingId: "a" }),
+    ).rejects.toThrow("Unknown configuration option source");
+  });
+
   it("supports structured, dynamic-option, and navigation extensions", async () => {
     const reactiveRows = new Proxy([{ name: "First" }], {});
     const controller = new WorkspaceSettingsController({

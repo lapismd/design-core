@@ -19,8 +19,29 @@ export interface ConfigurationOptionSource {
   ): WorkspaceSettingOption[] | Promise<WorkspaceSettingOption[]>;
 }
 
+/** Resolves a source the registry does not hold, or returns undefined to decline it. */
+export type ConfigurationOptionSourceFallback = (
+  id: string,
+  context: ConfigurationOptionSourceContext,
+) =>
+  | WorkspaceSettingOption[]
+  | undefined
+  | Promise<WorkspaceSettingOption[] | undefined>;
+
 export class ConfigurationOptionSourceRegistry {
   readonly #sources = new Map<string, ConfigurationOptionSource>();
+  #fallback?: ConfigurationOptionSourceFallback;
+
+  /**
+   * Let a host answer source ids registered elsewhere, such as plugin sources
+   * held by an application. Returns a disposer that removes only this fallback.
+   */
+  setFallback(fallback: ConfigurationOptionSourceFallback): () => void {
+    this.#fallback = fallback;
+    return () => {
+      if (this.#fallback === fallback) this.#fallback = undefined;
+    };
+  }
 
   register(source: ConfigurationOptionSource): () => void {
     if (this.#sources.has(source.id)) {
@@ -46,6 +67,8 @@ export class ConfigurationOptionSourceRegistry {
   ): Promise<WorkspaceSettingOption[]> {
     const source = this.resolve(id);
     if (!source) {
+      const fromFallback = await this.#fallback?.(id, context);
+      if (fromFallback) return fromFallback;
       throw new Error(`Unknown configuration option source "${id}"`);
     }
     return source.load(context);
