@@ -651,7 +651,7 @@ main-body and sidebar destinations marked with the `move` icon.
 - Numeric fields MAY declare `quantity` units, preferred unit and bounded slider metadata while retaining canonical safe-integer numeric persistence.
 - String fields MAY declare `filePicker` metadata with a file or folder kind, an optional host suggestion provider and host-owned browse and error callbacks, without transferring filesystem or import authority.
 - Unit selection and cancelled browsing MUST not write, while invalid numeric drafts remain editable without replacing the retained value.
-- Settings MUST compose the generic Forms QuantityInput, FilePathInput and PasswordInput with shared validation, reset and disabled/read-only semantics.
+- Settings MUST compose the generic Forms QuantityInput, FilePathInput and PasswordInput with shared validation, reset and disabled/read-only semantics, rendering a quantity's number, unit and reset as one bordered split control at the settings control height.
 
 ## DC-WS-085 — Kanban Board
 
