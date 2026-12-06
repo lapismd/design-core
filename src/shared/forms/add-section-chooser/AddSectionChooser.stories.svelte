@@ -3,6 +3,8 @@
   import { expect, userEvent } from "storybook/test";
   import { visualCapture } from "../../../storybook/visual-capture";
   import AddSectionChooser from "./AddSectionChooser.svelte";
+  import MailIcon from "@lucide/svelte/icons/mail";
+  import PhoneIcon from "@lucide/svelte/icons/phone";
 
   const { Story } = defineMeta({
     title: "UI Forms/Layout/Add Section Chooser",
@@ -87,6 +89,41 @@
         onChoose={(value) => {
           chosen = value;
           open = false;
+        }}
+      />
+      <output class="text-muted-foreground text-sm">{chosen}</output>
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Option icons"
+  tags={["visual-pending"]}
+  play={async ({ canvas }) => {
+    const email = canvas.getByRole("button", { name: "Email" });
+    await expect(email.querySelector("svg")).not.toBeNull();
+    await expect(email.querySelector("svg")).toHaveAttribute(
+      "aria-hidden",
+      "true",
+    );
+    await userEvent.click(email);
+    await expect(canvas.getByRole("status")).toHaveTextContent("emails");
+  }}
+>
+  {#snippet template()}
+    <div class="flex flex-col gap-2">
+      <AddSectionChooser
+        open
+        title=""
+        options={[
+          { value: "emails", label: "Email", icon: MailIcon },
+          { value: "phones", label: "Phone", icon: PhoneIcon },
+        ]}
+        onOpen={() => {}}
+        onCancel={() => {}}
+        onTitleChange={() => {}}
+        onChoose={(value) => {
+          chosen = value;
         }}
       />
       <output class="text-muted-foreground text-sm">{chosen}</output>
