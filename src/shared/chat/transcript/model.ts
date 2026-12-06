@@ -229,6 +229,17 @@ export interface TranscriptHost {
         destination: string,
       ) => (() => void) | undefined)
     | undefined;
+  /** Persists find-and-replace edits. Offsets refer to the block text before any edit in the batch. */
+  replaceBlockText?:
+    | ((
+        edits: readonly {
+          blockId: string;
+          from: number;
+          to: number;
+          insert: string;
+        }[],
+      ) => void | Promise<void>)
+    | undefined;
   displayPaths?:
     | ((block: TranscriptBlock) => readonly (readonly [string, string])[])
     | undefined;
@@ -328,4 +339,6 @@ export interface TranscriptProps extends TranscriptHost {
   commentState?: TranscriptController | undefined;
   markdown?: Omit<MarkdownContentProps, "content"> | undefined;
   navigation?: boolean | undefined;
+  /** Opens and closes the transcript find and replace bar. */
+  searchOpen?: boolean | undefined;
 }

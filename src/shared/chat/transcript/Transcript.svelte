@@ -36,6 +36,7 @@
   import ChatTools from "./ChatTools.svelte";
   import ChatNotice from "./ChatNotice.svelte";
   import ChatSystemMessage from "./ChatSystemMessage.svelte";
+  import TranscriptSearch from "./TranscriptSearch.svelte";
   import { TranscriptController } from "./comments.svelte.js";
   import type { TranscriptProps } from "./model.js";
   import { rawToolBlock } from "./tool-blocks.js";
@@ -70,6 +71,7 @@
     messageActions,
     onOpenThread,
     logLabel = "Conversation messages",
+    searchOpen = $bindable(false),
     ...hostOptions
   }: TranscriptProps = $props();
   const ownedComments = new TranscriptController(() => ({
@@ -141,6 +143,26 @@
     },
   });
   let root = $state<HTMLElement | null>(null);
+  let surface = $state<HTMLElement | null>(null);
+  let searchRequest = $state(0);
+
+  function onTranscriptSearchKey(event: KeyboardEvent) {
+    if (event.altKey || event.shiftKey || event.repeat) return;
+    if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "f")
+      return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (
+      !surface ||
+      !target ||
+      (target !== surface && !surface.contains(target))
+    )
+      return;
+    if (target.closest("[data-ui-component='transcript']") !== surface) return;
+    event.preventDefault();
+    event.stopPropagation();
+    searchOpen = true;
+    searchRequest += 1;
+  }
   let composerRoot = $state<HTMLDivElement | null>(null);
   let previousSignature = "";
   let composing = $state(false);
@@ -243,14 +265,23 @@
     />{/if}
 {/snippet}
 <div
+  bind:this={surface}
   class="ui-transcript-body-reading-surface"
   data-ui-component="transcript"
   data-conversation-view={renderedView}
   data-classic-composer-placement={classicComposerPlacement}
   oncompositionstartcapture={() => (composing = true)}
   oncompositionendcapture={() => (composing = false)}
+  onkeydowncapture={onTranscriptSearchKey}
 >
   <div class="ui-transcript-body-scroll-region">
+    <TranscriptSearch
+      bind:open={searchOpen}
+      {searchRequest}
+      viewport={root}
+      replaceBlockText={hostOptions.replaceBlockText ??
+        comments.props().replaceBlockText}
+    />
     <ScrollArea
       class="ui-transcript-viewport"
       bind:viewportRef={root}

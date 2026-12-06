@@ -2,6 +2,7 @@
   position: relative;
   min-width: 0;
   margin: 0;
+  scroll-margin-top: var(--ui-transcript-hover-clearance, 3rem);
 }
 .ui-transcript-markdown-preview {
   white-space: normal;

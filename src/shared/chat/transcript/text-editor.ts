@@ -144,7 +144,9 @@ export function readingExtensions(
       keydown(event, view) {
         const element = event.target instanceof Element ? event.target : null;
         if (
-          element?.closest("[data-chat-comment-area], [data-chat-fold-control]")
+          element?.closest(
+            "[data-chat-comment-area], [data-chat-fold-control], .cm-panels, input, textarea, [data-transcript-search]",
+          )
         )
           return false;
         const link = element?.closest<HTMLElement>(
