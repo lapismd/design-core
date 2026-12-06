@@ -45,6 +45,19 @@ export interface WorkspaceStringSetting extends WorkspaceSettingBase {
     browse?: () => Promise<string | null>;
     onError?: (error: unknown) => void;
     label?: string;
+    /** What the path names; picks the chooser icon and default label. */
+    kind?: "file" | "folder";
+    /**
+     * Suggestions for a query. When set, typing and the chooser button open a
+     * command list under the field and `browse` is not used.
+     */
+    suggest?: (
+      query: string,
+    ) =>
+      | Promise<
+          readonly { value: string; label?: string; description?: string }[]
+        >
+      | readonly { value: string; label?: string; description?: string }[];
   };
   placeholder?: string;
   minLength?: number;

@@ -420,6 +420,12 @@
   min-height: var(--ui-workspace-settings-control-height);
 }
 
+/* A file chooser's button matches the input beside it. */
+.ui-workspace-setting-item .ui-file-path-input__group button {
+  height: var(--ui-workspace-settings-control-height);
+  min-height: var(--ui-workspace-settings-control-height);
+}
+
 .ui-workspace-setting-item [data-ui-component="textarea"] {
   field-sizing: content;
   height: auto;
