@@ -260,7 +260,17 @@ strict exact-optional-property checking without changing message actions.
 Transcript-owned font sizing MUST configure Mira through its public
 `--mira-font-size` theme variable, including rootless context and handoff readers;
 Mira's content styles MUST remain stock. Hover-only actions MUST become usable
-through their owning block's hover or focus state.
+through their owning block's hover or focus state. The document MUST keep
+enough leading space for the first block's hover actions to stay inside the
+scrollport and remain operable.
+Mod-f or Ctrl-f MUST open a find bar for every reader in the transcript. Hosts
+MAY bind `searchOpen` to open and close that bar. The bar matches case, whole
+words and regular expressions, highlights every match, and moves to the next and
+previous match. When the host supplies `replaceBlockText`, the bar MUST also
+offer a replace toggle and row that replace the current match or every match;
+that callback receives each replacement and owns persistence. Without it, the
+bar MUST hide the replace toggle and row, search only, and never change captured
+text.
 
 Host-marked error or warning notices MUST remain inline with a tinted semantic
 surface and circular warning icon. Captured text stays immutable, and trailing
