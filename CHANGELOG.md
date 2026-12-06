@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.15.1
+
+### Patch Changes
+
+- [#109](https://github.com/lapismd/design-core/pull/109) [`3136dd3`](https://github.com/lapismd/design-core/commit/3136dd3d9b50c89d821799bb8fb40e29c4213799) Thanks [@stevejuma](https://github.com/stevejuma)! - FilterBuilder starts a new condition on the field's `is` operator when it offers one, otherwise its first operator, and no longer renders an empty value row in the narrow layout before an operator is chosen.
+
 ## 0.15.0
 
 ### Minor Changes
