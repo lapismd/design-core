@@ -234,6 +234,8 @@
           maxLength={field.maxLength}
           disabled={controlDisabled || busy}
           invalid={Boolean(error)}
+          kind={field.filePicker.kind}
+          suggest={field.filePicker.suggest}
           onBrowse={field.filePicker.browse}
           onBrowseError={field.filePicker.onError}
           browseLabel={field.filePicker.label}

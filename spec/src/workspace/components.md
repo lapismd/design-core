@@ -352,7 +352,7 @@ Workspace components compose reusable visual surfaces on top of framework and sh
 
 ### Acceptance details
 
-- The public boundary is `@lapismd/design-core/workspace/settings`.
+- The public boundary is `@lapismd/design-core/workspace/settings`, and its option-source registry MUST let a host resolve source ids it does not hold through a single disposable fallback.
 - The catalog MUST use the same runtime contract to demonstrate supported states, including search highlights that fill grouped rows or extend 1rem horizontally and 0.5rem vertically around custom targets without moving their content.
 - `Workspace/Components/Settings` All supported controls MUST render every default field kind in one selected section, with `object-array`, `object-grid`, and `object-map` as editable property tables: boolean, string presentations including the workspace icon picker and password input, enum, multi-enum, combobox, shadcn Slider ranges and unbounded numbers, labeled list item types, key-value, section and toggle-table groups, action, custom, and unsupported.
 - Restore, list-remove, association-remove, object-row-remove, and settings-search open actions MUST use contrasting panel-action hover tokens, and list plus structured-collection add actions MUST use trailing muted-foreground text that stays WCAG AA on panel paint and brightens on hover.
@@ -649,9 +649,9 @@ main-body and sidebar destinations marked with the `move` icon.
 ### Acceptance details
 
 - Numeric fields MAY declare `quantity` units, preferred unit and bounded slider metadata while retaining canonical safe-integer numeric persistence.
-- String fields MAY declare `filePicker` metadata with host-owned browse and error callbacks, without transferring filesystem or import authority.
+- String fields MAY declare `filePicker` metadata with a file or folder kind, an optional host suggestion provider and host-owned browse and error callbacks, without transferring filesystem or import authority.
 - Unit selection and cancelled browsing MUST not write, while invalid numeric drafts remain editable without replacing the retained value.
-- Settings MUST compose the generic Forms QuantityInput, FilePathInput and PasswordInput with shared validation, reset and disabled/read-only semantics.
+- Settings MUST compose the generic Forms QuantityInput, FilePathInput and PasswordInput with shared validation, reset and disabled/read-only semantics, rendering a quantity's number, unit and reset as one bordered split control at the settings control height.
 
 ## DC-WS-085 — Kanban Board
 

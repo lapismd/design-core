@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, userEvent, waitFor } from "storybook/test";
+  import { expect, userEvent, waitFor, within } from "storybook/test";
   import FilePathInput from "./FilePathInput.svelte";
   import Fixture from "./FilePathInput.stories.fixture.svelte";
   import { Basic } from "./FilePathInput.example-sources.js";
@@ -57,6 +57,37 @@
     await userEvent.click(browse);
     await expect(input).toHaveValue("/models/selected.gguf");
   }}>{#snippet template()}<Fixture />{/snippet}</Story
+>
+<Story
+  name="Suggestions"
+  play={async ({ canvas }) => {
+    const input = canvas.getByRole("combobox");
+    const browse = canvas.getByRole("button", { name: "Browse Model file" });
+    await expect(browse).toHaveAttribute("title", "Choose folder");
+    await expect(browse).toHaveTextContent("");
+    await userEvent.click(browse);
+    const list = await within(document.body).findByRole("listbox");
+    await expect(within(list).getAllByRole("option")).toHaveLength(4);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(input).toHaveAttribute("aria-expanded", "false"),
+    );
+    await userEvent.clear(input);
+    await userEvent.type(input, "arch");
+    const filtered = await within(document.body).findByRole("listbox");
+    await waitFor(() =>
+      expect(within(filtered).getAllByRole("option")).toHaveLength(1),
+    );
+    await userEvent.keyboard("{Enter}");
+    await expect(input).toHaveValue("/models/archive");
+    await expect(canvas.getByTestId("path")).toHaveTextContent(
+      "/models/archive",
+    );
+    await waitFor(() =>
+      expect(input).toHaveAttribute("aria-expanded", "false"),
+    );
+    await expect(input).toHaveFocus();
+  }}>{#snippet template()}<Fixture suggestions />{/snippet}</Story
 >
 <Story
   name="Manual path"

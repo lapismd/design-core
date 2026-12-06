@@ -46,3 +46,19 @@
     outline-offset: 2px;
   }
 }
+.ui-file-path-input__list {
+  width: var(--bits-popover-anchor-width, 20rem);
+  min-width: 14rem;
+  padding: 0.25rem;
+}
+.ui-file-path-input__item-label {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-file-path-input__item-description {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}

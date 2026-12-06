@@ -420,6 +420,56 @@
   min-height: var(--ui-workspace-settings-control-height);
 }
 
+/* A quantity control reads as one split control: the group owns the border
+   and height, and the number, unit and reset segments are borderless. */
+.ui-workspace-setting-item .ui-quantity-input__input[data-slot] {
+  height: var(--ui-workspace-settings-control-height);
+  min-height: var(--ui-workspace-settings-control-height);
+  overflow: hidden;
+  background: var(--background);
+  border-radius: var(--ui-workspace-settings-control-radius);
+}
+.ui-workspace-setting-item
+  .ui-quantity-input__input
+  :is(
+    [data-ui-component="input"],
+    .ui-quantity-input__unit-trigger,
+    .ui-quantity-input__reset
+  ) {
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ui-workspace-setting-item .ui-quantity-input__unit[data-slot],
+.ui-workspace-setting-item .ui-quantity-input__reset[data-ui-part] {
+  height: 100%;
+  background: transparent;
+  border-radius: 0;
+  border-inline-start: 0;
+}
+.ui-workspace-setting-item
+  .ui-quantity-input__unit:has(.ui-quantity-input__reset) {
+  border-inline-start: 0;
+}
+.ui-workspace-setting-item .ui-quantity-input__unit-trigger[data-slot] {
+  color: var(--foreground);
+}
+
+.ui-workspace-setting-item
+  .ui-quantity-input__input
+  :is(.ui-quantity-input__unit-trigger, .ui-quantity-input__reset) {
+  border-inline-start: 1px solid var(--input);
+}
+
+/* A file chooser's button matches the input beside it. */
+.ui-workspace-setting-item .ui-file-path-input__group button {
+  height: var(--ui-workspace-settings-control-height);
+  min-height: var(--ui-workspace-settings-control-height);
+}
+
 .ui-workspace-setting-item [data-ui-component="textarea"] {
   field-sizing: content;
   height: auto;

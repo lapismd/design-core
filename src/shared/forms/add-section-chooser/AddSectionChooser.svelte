@@ -2,12 +2,17 @@
   import "./AddSectionChooser.css";
   import PlusIcon from "@lucide/svelte/icons/plus";
   import XIcon from "@lucide/svelte/icons/x";
-  import { tick } from "svelte";
+  import { tick, type Component } from "svelte";
   import { Button } from "@lapismd/design-core/shadcn/button";
 
   export type AddSectionOption = {
     value: string;
     label: string;
+    /** Optional decorative icon shown before the label. */
+    icon?: Component<{
+      "aria-hidden"?: boolean | "true" | "false";
+      "data-icon"?: string;
+    }>;
   };
 
   let {
@@ -99,6 +104,10 @@
             class="ui-add-section-chooser__choice"
             onclick={() => onChoose(option.value)}
           >
+            {#if option.icon}<option.icon
+                data-icon="inline-start"
+                aria-hidden="true"
+              />{/if}
             {option.label}
           </Button>
         {/each}

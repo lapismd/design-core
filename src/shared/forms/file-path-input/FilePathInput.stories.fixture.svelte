@@ -7,6 +7,7 @@
     invalid = false,
     failure = false,
     delayed = false,
+    suggestions = false,
   }: {
     manual?: boolean;
     disabled?: boolean;
@@ -14,7 +15,13 @@
     invalid?: boolean;
     failure?: boolean;
     delayed?: boolean;
+    suggestions?: boolean;
   } = $props();
+  const folders = ["/", "/models", "/models/archive", "/notes"];
+  const suggest = (query: string) =>
+    folders
+      .filter((path) => path.includes(query.trim().toLowerCase()))
+      .map((value) => ({ value }));
   let value = $state("/models/original.gguf");
   let calls = $state(0);
   let resolve: ((path: string) => void) | undefined;
@@ -37,7 +44,9 @@
     {disabled}
     {readonly}
     {invalid}
-    onBrowse={manual ? undefined : browse}
+    onBrowse={manual || suggestions ? undefined : browse}
+    suggest={suggestions ? suggest : undefined}
+    kind={suggestions ? "folder" : "file"}
   />
   {#if delayed}<button onclick={() => resolve?.("/models/stale.gguf")}
       >Finish chooser</button
