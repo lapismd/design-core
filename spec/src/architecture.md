@@ -19,7 +19,7 @@ Manifest, peer and integrity facts SHA256: `82c9f9b74449becf9e82ce2650ff0d25c89c
 
 <!-- dependency-intake:framework-registry:end -->
 
-Source package version: `0.14.0` (`@lapismd/design-core`).
+Source package version: `0.15.0` (`@lapismd/design-core`).
 
 The dependency lock uses in-range patches for minimatch and ws. Package
 exports, browser targets, and the published dependency ranges are unchanged.
