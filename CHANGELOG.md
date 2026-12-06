@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.15.0
+
+### Minor Changes
+
+- [#107](https://github.com/lapismd/design-core/pull/107) [`8d903f9`](https://github.com/lapismd/design-core/commit/8d903f977c934c86609ed86b8b6c967b87c693fc) Thanks [@stevejuma](https://github.com/stevejuma)! - Transcript gains a find bar (Mod-f / Ctrl-f) with case, whole-word and regular-expression matching, match highlighting and previous/next navigation. Hosts can bind the new `searchOpen` prop and supply the optional `replaceBlockText` callback to enable replace; without it the replace toggle and row are hidden.
+
 ## 0.14.0
 
 ### Minor Changes
