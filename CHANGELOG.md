@@ -1,5 +1,19 @@
 # @lapismd/design-core
 
+## 0.14.0
+
+### Minor Changes
+
+- [#105](https://github.com/lapismd/design-core/pull/105) [`0e76e3d`](https://github.com/lapismd/design-core/commit/0e76e3d56d21a37ff4cd764b0b0e14d6e4199108) Thanks [@stevejuma](https://github.com/stevejuma)! - AddSectionChooser options accept an optional decorative `icon` shown before the label.
+
+- [#105](https://github.com/lapismd/design-core/pull/105) [`0e76e3d`](https://github.com/lapismd/design-core/commit/0e76e3d56d21a37ff4cd764b0b0e14d6e4199108) Thanks [@stevejuma](https://github.com/stevejuma)! - FilePathInput and Settings `filePicker` accept a `suggest` provider and a `kind`, opening a command list of suggestions as you type or choose, and the settings chooser button now matches the input height.
+
+- [#105](https://github.com/lapismd/design-core/pull/105) [`0e76e3d`](https://github.com/lapismd/design-core/commit/0e76e3d56d21a37ff4cd764b0b0e14d6e4199108) Thanks [@stevejuma](https://github.com/stevejuma)! - ConfigurationOptionSourceRegistry gains `setFallback`, letting a host resolve option sources registered outside the shell, such as plugin sources held by an application.
+
+### Patch Changes
+
+- [#105](https://github.com/lapismd/design-core/pull/105) [`0e76e3d`](https://github.com/lapismd/design-core/commit/0e76e3d56d21a37ff4cd764b0b0e14d6e4199108) Thanks [@stevejuma](https://github.com/stevejuma)! - Render a Settings quantity field as a single split control at the settings control height instead of nested bordered inputs.
+
 ## 0.13.9
 
 ### Patch Changes
