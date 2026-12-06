@@ -245,6 +245,13 @@
     min-width: 0;
     border-top: 1px solid var(--ui-filter-builder-border, var(--border));
   }
+  .filter-builder__value:empty {
+    display: none;
+  }
+  .filter-builder__value:empty + [data-ui-component="button"]:last-child {
+    grid-row: 1;
+    border-top: 0;
+  }
   .filter-builder__segments > [data-ui-component="button"]:last-child {
     grid-column: 3;
     grid-row: 2;

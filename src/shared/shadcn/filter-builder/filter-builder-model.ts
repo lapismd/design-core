@@ -31,6 +31,21 @@ export function operatorsForField(
 ) {
   return field.operators ?? filterOperators(effectiveFieldType(field, value));
 }
+/** The operator a new or re-typed condition starts with: `is` when offered. */
+export function defaultOperator(
+  field: FilterField | undefined,
+  value: StructuredFilterState,
+) {
+  if (!field) return "eq";
+  const operators = operatorsForField(field, value);
+  return (
+    (
+      operators.find((op) => op.id === "eq") ??
+      operators.find((op) => op.label === "is") ??
+      operators[0]
+    )?.id ?? "eq"
+  );
+}
 export function visitFilterConditions(
   group: FilterGroup,
   visit: (condition: FilterCondition) => void,
@@ -128,7 +143,7 @@ export function normalizeCondition(
 ) {
   const operators = operatorsForField(field, value);
   if (!operators.some((op) => op.id === condition.operator))
-    condition.operator = operators[0]?.id ?? "eq";
+    condition.operator = defaultOperator(field, value);
   const operator = operators.find((op) => op.id === condition.operator);
   if (operator?.value === "multiple" && !Array.isArray(condition.value))
     condition.value = [];

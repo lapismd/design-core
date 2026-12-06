@@ -9,6 +9,7 @@
     filterConditionCount,
     normalizeFilterState,
     validateFilterState,
+    defaultOperator,
     normalizeCondition,
     visitFilterConditions,
   } from "./filter-builder-model.js";
@@ -43,7 +44,7 @@
       id,
       kind: "condition",
       field: fields[0]?.id ?? "",
-      operator: "eq",
+      operator: defaultOperator(fields[0], draft),
       value: "",
     });
     pristine.add(id);

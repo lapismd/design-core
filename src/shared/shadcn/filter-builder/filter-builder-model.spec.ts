@@ -117,3 +117,38 @@ describe("standalone structured filter values", () => {
     expect(filterConditionCount(next)).toBe(2);
   });
 });
+
+describe("default operator", () => {
+  const state = createFilterState();
+  it("prefers `is` and otherwise the first operator", async () => {
+    const { defaultOperator } = await import("./filter-builder-model.js");
+    expect(defaultOperator({ id: "a", label: "A", type: "text" }, state)).toBe(
+      "eq",
+    );
+    expect(
+      defaultOperator(
+        {
+          id: "b",
+          label: "B",
+          type: "text",
+          operators: [
+            { id: "x", label: "has tag", value: "single" },
+            { id: "y", label: "is", value: "single" },
+          ],
+        },
+        state,
+      ),
+    ).toBe("y");
+    expect(
+      defaultOperator(
+        {
+          id: "c",
+          label: "C",
+          type: "text",
+          operators: [{ id: "x", label: "has tag", value: "single" }],
+        },
+        state,
+      ),
+    ).toBe("x");
+  });
+});
