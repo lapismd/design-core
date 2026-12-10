@@ -75,16 +75,23 @@
   flex: 0 0 var(--ui-workspace-tab-height);
   align-items: center;
   border-bottom: 1px solid var(--ui-workspace-tab-divider);
-  padding: 1px 0.25rem 0;
+  /* No left inset: the first tab's hover reaches the panel edge. */
+  padding: 1px 0.25rem 0 0;
   background: var(--ui-workspace-tab-container-background);
 }
 
+/* The strip reaches one pixel into the header's bottom border, so the
+   active indicator sits on that divider instead of above it. */
 .ui-workspace-bottom-panel__tabs {
+  position: relative;
+  z-index: 1;
   display: flex;
   min-width: 0;
-  height: 100%;
+  height: calc(100% + 1px);
   flex: 1 1 auto;
+  align-self: flex-start;
   align-items: stretch;
+  margin-bottom: -1px;
   gap: 0.125rem;
   overflow-x: auto;
   overflow-y: hidden;
@@ -96,6 +103,7 @@
 }
 
 .ui-workspace-bottom-panel__tab-move {
+  position: relative;
   display: flex;
   min-width: 0;
   height: 100%;
@@ -103,16 +111,19 @@
 }
 
 .ui-workspace-bottom-panel__tab {
+  position: relative;
   display: inline-flex;
   min-width: 0;
   height: 100%;
   align-items: center;
   gap: 0.375rem;
   border: 0;
-  border-bottom: 2px solid transparent;
+  /* Hover paint stops at the divider, which stays visible under each tab. */
+  border-bottom: 1px solid transparent;
   padding: 0 0.625rem;
   color: var(--ui-workspace-muted-foreground);
   background: transparent;
+  background-clip: padding-box;
   font: inherit;
   font-size: 0.8125rem;
   white-space: nowrap;
@@ -120,12 +131,67 @@
 
 .ui-workspace-bottom-panel__tab:hover {
   color: var(--ui-workspace-panel-action-hover-foreground);
-  background: var(--ui-workspace-panel-action-hover-background);
+  background-color: var(--ui-workspace-panel-action-hover-background);
 }
 
 .ui-workspace-bottom-panel__tab[data-state="on"] {
-  border-bottom-color: var(--ui-workspace-accent);
   color: var(--ui-workspace-panel-foreground);
+}
+
+.ui-workspace-bottom-panel__tab[data-state="on"]::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--ui-workspace-accent);
+  content: "";
+  pointer-events: none;
+}
+
+/* Room for the hover close control, so it never covers a short label. */
+.ui-workspace-bottom-panel__tab[data-closable="true"] {
+  padding-right: 1.75rem;
+}
+
+.ui-workspace-bottom-panel__tab-close {
+  position: absolute;
+  top: 50%;
+  right: 0.3125rem;
+  display: inline-flex;
+  width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: var(--ui-workspace-muted-foreground);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition:
+    opacity 120ms ease,
+    color 120ms ease,
+    background-color 120ms ease;
+}
+
+.ui-workspace-bottom-panel__tab-close svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+}
+
+.ui-workspace-bottom-panel__tab-move:is(:hover, :focus-within)
+  .ui-workspace-bottom-panel__tab-close {
+  opacity: 1;
+}
+
+/* Stronger than the tab's own hover fill, so the target stands out. */
+.ui-workspace-bottom-panel__tab-close:hover {
+  color: var(--ui-workspace-panel-foreground);
+  background-color: color-mix(
+    in srgb,
+    var(--ui-workspace-panel-foreground) 16%,
+    transparent
+  );
 }
 
 .ui-workspace-bottom-panel__tab:focus-visible,

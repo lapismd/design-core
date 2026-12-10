@@ -68,6 +68,10 @@
 
   html {
     @apply font-sans;
+    /* Grayscale smoothing, as native macOS apps draw text; the default
+       thickens glyph stems in Chromium and WebKit, canvases included. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 

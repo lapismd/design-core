@@ -160,7 +160,22 @@
     return controller;
   }
 
+  function createTabStripController() {
+    const strip = createController();
+    const locked = createWorkspaceTab({
+      id: "bottom-locked",
+      title: "Locked",
+      icon: "lock",
+      closable: false,
+      view: { type: "panel-story", state: { message: "Pinned output." } },
+    });
+    strip.addCreatedTab("bottom-story-pane", locked);
+    strip.selectTab("bottom-terminal");
+    return strip;
+  }
+
   const controller = createController();
+  const tabStripController = createTabStripController();
   const groupedController = createController();
   const emptyController = createController(true);
   const imperativeGroupedController = createImperativeGroupedController();
@@ -366,6 +381,115 @@
   {#snippet template()}
     <div class="ui-workspace-bottom-panel-story-frame">
       <WorkspaceBottomPanel controller={groupedController} />
+    </div>
+  {/snippet}
+</Story>
+
+<Story
+  name="Tab strip divider and close"
+  tags={["visual-pending"]}
+  play={async ({ canvas, canvasElement }) => {
+    const header = canvasElement.querySelector<HTMLElement>(
+      '[data-workspace-tab-strip="bottom-panel"]',
+    );
+    await expect(header).not.toBeNull();
+    const terminal = canvas.getByRole("tab", { name: "Terminal" });
+    await expect(terminal).toHaveAttribute("aria-selected", "true");
+
+    // The active indicator overlaps the divider instead of sitting above it.
+    const indicator = getComputedStyle(terminal, "::after");
+    expect(indicator.height).toBe("2px");
+    expect(indicator.bottom).toBe("-1px");
+    expect(getComputedStyle(header!).borderBottomWidth).toBe("1px");
+    expect(
+      Math.abs(
+        terminal.getBoundingClientRect().bottom -
+          header!.getBoundingClientRect().bottom,
+      ),
+    ).toBeLessThan(0.5);
+    // The first tab starts at the strip's left edge, with no gap.
+    expect(
+      Math.abs(
+        terminal.getBoundingClientRect().left -
+          header!.getBoundingClientRect().left,
+      ),
+    ).toBeLessThan(0.5);
+    // Hover paint stops at the divider.
+    const diagnostics = canvas.getByRole("tab", { name: "Diagnostics" });
+    expect(getComputedStyle(diagnostics).backgroundClip).toBe("padding-box");
+    expect(getComputedStyle(diagnostics).borderBottomWidth).toBe("1px");
+
+    // Closable tabs reveal a pointer-only close control on hover.
+    const closeFor = (tab: HTMLElement) =>
+      tab.parentElement?.querySelector<HTMLElement>(
+        '[data-ui-part="tab-close"]',
+      ) ?? null;
+    const locked = canvas.getByRole("tab", { name: "Locked" });
+    await expect(closeFor(locked)).toBeNull();
+    await expect(locked).not.toHaveAttribute("aria-keyshortcuts");
+    const terminalClose = closeFor(terminal);
+    await expect(terminalClose).not.toBeNull();
+    await expect(terminalClose).toHaveAttribute("aria-hidden", "true");
+    await expect(terminal).toHaveAttribute("aria-keyshortcuts", "Delete");
+    expect(getComputedStyle(terminalClose!).opacity).toBe("0");
+    const label = terminal.querySelector<HTMLElement>(
+      ".ui-workspace-view-label",
+    );
+    // Synthetic hover cannot match :hover, so prove the hover rule exists
+    // and exercise the shared focus reveal.
+    const revealRule = [...document.styleSheets]
+      .flatMap((sheet) => {
+        try {
+          return [...sheet.cssRules];
+        } catch {
+          return [];
+        }
+      })
+      .find(
+        (rule) =>
+          rule instanceof CSSStyleRule &&
+          rule.selectorText.includes(":hover") &&
+          rule.selectorText.includes("tab-close") &&
+          rule.style.opacity === "1",
+      );
+    await expect(revealRule).toBeDefined();
+    terminal.focus();
+    await waitFor(() =>
+      expect(getComputedStyle(terminalClose!).opacity).toBe("1"),
+    );
+    if (label) {
+      expect(label.getBoundingClientRect().right).toBeLessThanOrEqual(
+        terminalClose!.getBoundingClientRect().left,
+      );
+    }
+    await userEvent.click(terminalClose!);
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("tab", { name: "Terminal" }),
+      ).not.toBeInTheDocument(),
+    );
+    expect(
+      tabStripController.layout.bottom.root.items.some(
+        (item) => item.id === "bottom-terminal",
+      ),
+    ).toBe(false);
+
+    // Keyboard users close the focused tab with Delete.
+    diagnostics.focus();
+    await userEvent.keyboard("{Delete}");
+    await waitFor(() =>
+      expect(
+        canvas.queryByRole("tab", { name: "Diagnostics" }),
+      ).not.toBeInTheDocument(),
+    );
+    locked.focus();
+    await userEvent.keyboard("{Delete}");
+    await expect(canvas.getByRole("tab", { name: "Locked" })).toBeVisible();
+  }}
+>
+  {#snippet template()}
+    <div class="ui-workspace-bottom-panel-story-frame">
+      <WorkspaceBottomPanel controller={tabStripController} />
     </div>
   {/snippet}
 </Story>

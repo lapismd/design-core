@@ -1,6 +1,7 @@
 <script lang="ts">
   import Maximize from "@lucide/svelte/icons/maximize";
   import Plus from "@lucide/svelte/icons/plus";
+  import X from "@lucide/svelte/icons/x";
   import { ContextMenu } from "bits-ui";
   import type {
     WorkspaceBottomPanelState,
@@ -123,6 +124,17 @@
               }),
           ),
     ]);
+  }
+
+  function canClose(item: WorkspaceTabItem): boolean {
+    return item.kind === "sidebar-group" || item.closable !== false;
+  }
+
+  /** Closes an item through the same path as its context-menu Close entry. */
+  function closeItem(item: WorkspaceTabItem) {
+    if (!canClose(item)) return;
+    if (item.kind === "tab") controller.closeTab(item.id);
+    else controller.closeSidebarGroup(item.id);
   }
 
   function addTab() {
@@ -265,8 +277,20 @@
                     ondragstart={(event) =>
                       tab && dragState.startHtml5(event, tab.id)}
                     ondragend={(event) => tab && dragState.endHtml5(event)}
+                    data-closable={canClose(item)}
+                    aria-keyshortcuts={canClose(item) ? "Delete" : undefined}
                     onclick={() => select(item)}
-                    onkeydown={(event) => moveTabFocus(event, index)}
+                    onkeydown={(event) => {
+                      if (
+                        canClose(item) &&
+                        (event.key === "Delete" || event.key === "Backspace")
+                      ) {
+                        event.preventDefault();
+                        closeItem(item);
+                        return;
+                      }
+                      moveTabFocus(event, index);
+                    }}
                   >
                     <WorkspaceIcon
                       name={item.icon ?? tab?.icon ?? "terminal"}
@@ -296,6 +320,24 @@
                 </ContextMenu.Content>
               </ContextMenu.Portal>
             </ContextMenu.Root>
+            {#if canClose(item)}
+              <!-- A tablist may only own tabs, so the pointer-only close
+                   control is hidden from assistive tech; the tab itself
+                   closes with Delete. -->
+              <span
+                class="ui-workspace-bottom-panel__tab-close"
+                data-ui-part="tab-close"
+                aria-hidden="true"
+                title={`Close ${item.title}`}
+                onpointerdown={(event) => event.stopPropagation()}
+                onclick={(event) => {
+                  event.stopPropagation();
+                  closeItem(item);
+                }}
+              >
+                <X />
+              </span>
+            {/if}
           </WorkspaceTabsMove>
         {/each}
       </div>
