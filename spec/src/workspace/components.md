@@ -31,6 +31,7 @@ Workspace components compose reusable visual surfaces on top of framework and sh
 | About Dialog                         | `@lapismd/design-core/workspace/about-dialog`    | DC-WS-008   |
 | Bottom Panel                         | `@lapismd/design-core/workspace/bottom-panel`    | DC-WS-009   |
 | Bottom Panel status clearance        | `@lapismd/design-core/workspace/bottom-panel`    | DC-WS-045   |
+| Bottom Panel tab strip               | `@lapismd/design-core/workspace/bottom-panel`    | DC-WS-096   |
 | Command Palette                      | `@lapismd/design-core/workspace/command-palette` | DC-WS-010   |
 | Command Palette tabs                 | `@lapismd/design-core/workspace/command-palette` | DC-WS-053   |
 | Command Palette groups               | `@lapismd/design-core/workspace/command-palette` | DC-WS-054   |
@@ -105,6 +106,16 @@ Workspace components compose reusable visual surfaces on top of framework and sh
 - The public boundary remains `@lapismd/design-core/workspace/bottom-panel`.
 - The shell MUST reserve footer space across every bottom-panel alignment.
 - The catalog MUST assert non-overlapping bounds and last-row reachability without status-specific hosted-view padding.
+
+## DC-WS-096 — Bottom Panel tab strip
+
+**Requirement.** The Bottom Panel tab strip MUST draw the active tab's indicator on the strip's bottom divider and MUST let each closable tab close from a hover-revealed control.
+
+### Acceptance details
+
+- The active indicator MUST overlap the divider's bottom edge; hovering a tab MUST NOT paint over the divider, and the first tab MUST start at the strip's left edge.
+- On hover or focus, a closable tab MUST reveal a close control that closes through its context-menu Close or Close group path, without covering its label.
+- The close control MUST stay outside the accessibility tree; the focused tab MUST close with Delete and advertise it through `aria-keyshortcuts`.
 
 ## DC-WS-010 — Command Palette
 
