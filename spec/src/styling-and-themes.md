@@ -42,6 +42,7 @@ currentColor, reduced-motion preferences and Button focus semantics.
 | Visually hidden text  | Styling         | DC-CSS-006  |
 | Lapis workspace sans  | Theme           | DC-CSS-007  |
 | Prepared browser CSS  | npm artifact    | DC-CSS-008  |
+| Grayscale smoothing   | Styling         | DC-CSS-009  |
 
 ## DC-CSS-001 — Native CSS
 
@@ -126,6 +127,15 @@ without consumer Tailwind compilation or source scanning.
 - Prepared CSS MUST contain no Tailwind directives, package stylesheet imports, or generated utility selectors; semantic selectors, native accessibility helpers, private generated variables, and standard CSS at-rules remain supported.
 - Cold development and production consumers MUST verify fonts, component geometry, focus, and light/dark presentation using only the Svelte Vite plugin.
 - Internal authoring and conversion tools MAY use Tailwind, but preparation MUST NOT scan consumer files or include Storybook utility classes in runtime output.
+
+## DC-CSS-009 — Grayscale font smoothing
+
+**Requirement.** The global stylesheet MUST render text with grayscale font smoothing on macOS, so application chrome and canvas-drawn text match native stroke weight.
+
+### Acceptance details
+
+- `src/styles.css` MUST set `-webkit-font-smoothing: antialiased` and `-moz-osx-font-smoothing: grayscale` on the document root.
+- Components MUST inherit the setting rather than restating it.
 
 ## Styling implementation guide
 
