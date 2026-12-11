@@ -169,6 +169,7 @@ export default defineConfig(headingRequirements(), {
     },
     qmd: { collection: "design-core-spec" },
     specFirst: {
+      dependencyUpdates: true,
       mode: "mapped",
       canonicalPattern: "^spec/src/(?!SUMMARY\\.md$).+\\.md$",
       ignore: [
