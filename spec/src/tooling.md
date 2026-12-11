@@ -289,12 +289,12 @@ markers and redirected files fail closed while historical evidence is retained.
 
 ## DC-TOOL-008 — Bounded dependency intake
 
-**Requirement.** First-party dependency automation MUST preserve the source-owned workspace profile, independently validate registry facts and compatible patch transitions in normal functional checks, and retain every source, public-contract, audit, release and publication gate.
+**Requirement.** First-party dependency automation MUST preserve the source-owned workspace profile, independently validate registry facts, compatible patch transitions and live resolved/installed SDK identity in normal functional checks, and retain every source, public-contract, audit, release and publication gate.
 
 ### Acceptance details
 
 - Mira, the Node-only specification validator and Visual Delta remain the only selected registry inputs; major, 0.x minor, peer-routing and unrelated source changes are held.
-- Architecture, package and tooling chapters retain factual managed slots; manual prose, stale policy, immutable-version integrity changes and unrelated first-party metadata or edges fail closed.
+- Architecture, package and tooling chapters retain stable contract slots while guards derive facts from manifests and lockfiles; manual prose, stale policy, immutable-version integrity changes and unrelated first-party metadata or edges fail closed.
 - Development-only intake creates no publication intent; runtime range changes require the exact source-owned patch Changeset, with ordinary CI and packed-consumer qualification still required.
 - The reviewed shared guard derives actual release intent before App minting and version writes while preserving the qualified recipe; verified completion, separate activation and durable reconciliation/replay remain required.
 
