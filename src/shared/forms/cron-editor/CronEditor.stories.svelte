@@ -19,6 +19,15 @@
   play={async ({ canvas }) => {
     await expect(canvas.getByText("Every weekday at 09:00")).toBeVisible();
     await expect(
+      canvas
+        .getByRole("combobox", { name: /^Timezone/ })
+        .getBoundingClientRect().height,
+    ).toBeCloseTo(
+      canvas.getByRole("spinbutton", { name: "Hour" }).getBoundingClientRect()
+        .height,
+      0,
+    );
+    await expect(
       canvas.getByRole("list", { name: "Next runs" }).children,
     ).toHaveLength(5);
     await userEvent.click(
@@ -35,7 +44,7 @@
   name="Raw editing and validation"
   play={async ({ canvas }) => {
     await userEvent.click(canvas.getByRole("tab", { name: "Raw" }));
-    const input = canvas.getByRole("textbox", { name: "Schedule" });
+    const input = canvas.getByRole("textbox", { name: "Cron schedule" });
     await userEvent.clear(input);
     await userEvent.type(input, "61 * * * *");
     await expect(input).toHaveAttribute("aria-invalid", "true");
@@ -102,7 +111,7 @@
       await body.findByRole("option", { name: "Europe/London" }),
     );
     await expect(
-      canvas.getByRole("combobox", { name: "Timezone: Europe/London" }),
+      canvas.getByRole("combobox", { name: /^Timezone: Europe\/London/ }),
     ).toBeVisible();
     await expect(canvas.getByText("UTC+00:00")).toBeVisible();
     await expect(canvas.getAllByRole("listitem")[0]).toHaveTextContent(
@@ -153,6 +162,95 @@
       ratio(getComputedStyle(on).backgroundColor, style.backgroundColor),
     ).toBeGreaterThan(1.2);
   }}>{#snippet template()}<Fixture />{/snippet}</Story
+>
+<Story
+  name="Narrow container"
+  play={async ({ canvas, canvasElement }) => {
+    const root = canvasElement.querySelector<HTMLElement>(
+      '[data-ui-component="cron-editor"]',
+    )!;
+    await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+    const pad = parseFloat(getComputedStyle(root).paddingLeft);
+    await expect(pad).toBeGreaterThanOrEqual(8);
+    const rootLeft = root.getBoundingClientRect().left;
+    for (const el of [
+      canvas.getByRole("tablist"),
+      canvas.getByRole("list", { name: "Next runs" }),
+    ])
+      await expect(
+        el.getBoundingClientRect().left - rootLeft,
+      ).toBeGreaterThanOrEqual(pad - 0.5);
+    await expect(
+      parseFloat(
+        getComputedStyle(canvas.getByText("Bound value:")).paddingLeft,
+      ),
+    ).toBeGreaterThanOrEqual(pad);
+    const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const buttons = names.map((n) => canvas.getByRole("button", { name: n }));
+    await expect(
+      new Set(buttons.map((b) => b.getAttribute("aria-label"))).size,
+    ).toBe(7);
+    const visible = buttons.map(
+      (b) => b.querySelector<HTMLElement>('[data-ui-part="day-letter"]')!,
+    );
+    await expect(visible.map((v) => v.textContent)).toEqual([
+      "S",
+      "M",
+      "T",
+      "W",
+      "T",
+      "F",
+      "S",
+    ]);
+    for (const v of visible)
+      await expect(getComputedStyle(v).display).not.toBe("none");
+    const widths = buttons.map((b) =>
+      Math.round(b.getBoundingClientRect().width),
+    );
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(
+      1,
+    );
+    await userEvent.click(buttons[5]!);
+    await expect(
+      canvas.getByText("Every Monday, Tuesday, Wednesday, Thursday at 09:00"),
+    ).toBeVisible();
+    await expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth);
+  }}>{#snippet template()}<Fixture narrow />{/snippet}</Story
+>
+<Story
+  name="With header"
+  play={async ({ canvas }) => {
+    await expect(canvas.getByText("Schedule")).toBeVisible();
+    await expect(canvas.getByText("When the workflow runs")).toBeVisible();
+    await userEvent.click(canvas.getByRole("tab", { name: "Raw" }));
+    await expect(
+      canvas.getByRole("textbox", { name: "Schedule" }),
+    ).toBeVisible();
+    await expect(canvas.getByRole("group", { name: "Schedule" })).toBeVisible();
+  }}>{#snippet template()}<Fixture header />{/snippet}</Story
+>
+<Story
+  name="Headerless is named and padded"
+  play={async ({ canvas, canvasElement }) => {
+    const trigger = canvas.getByRole("combobox", { name: /^Timezone/ });
+    const hour = canvas.getByRole("spinbutton", { name: "Hour" });
+    await expect(trigger.getBoundingClientRect().height).toBeCloseTo(
+      hour.getBoundingClientRect().height,
+      0,
+    );
+    await expect(
+      canvas.getByRole("group", { name: "Cron schedule" }),
+    ).toBeVisible();
+    await expect(
+      canvasElement.querySelector("[data-ui-part=header]"),
+    ).toBeNull();
+    const root = canvasElement.querySelector<HTMLElement>(
+      '[data-ui-component="cron-editor"]',
+    )!;
+    await expect(
+      parseFloat(getComputedStyle(root).paddingLeft),
+    ).toBeGreaterThan(0);
+  }}>{#snippet template()}<Fixture narrow />{/snippet}</Story
 >
 <Story name="Disabled"
   >{#snippet template()}<Fixture disabled />{/snippet}</Story

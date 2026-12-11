@@ -3,6 +3,9 @@
   gap: 0.75rem;
   width: min(var(--ui-cron-editor-width, 32rem), 100%);
   min-width: 0;
+  container: cron-editor / inline-size;
+  box-sizing: border-box;
+  padding: var(--ui-cron-editor-padding, 0.5rem);
   color: var(--ui-cron-editor-foreground, var(--foreground));
 }
 [data-ui-component="cron-editor"] [data-ui-part="description"],
@@ -111,10 +114,13 @@
 }
 .ui-cron-editor__zone-trigger {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  min-height: 2.25rem;
+  min-width: 0;
+  box-sizing: border-box;
+  height: var(--ui-cron-editor-control-height, 2.25rem);
   padding: 0.375rem 0.75rem;
   border: 1px solid var(--input);
   border-radius: calc(var(--radius) * 0.8);
@@ -145,6 +151,8 @@
   opacity: 0.6;
 }
 [data-ui-part="zone-offset"] {
+  flex: none;
+  white-space: nowrap;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   color: var(--ui-cron-editor-muted, var(--muted-foreground));
@@ -155,4 +163,47 @@
 }
 .ui-cron-editor__zone-popover [data-slot="command-list"] {
   max-height: 16rem;
+}
+[data-ui-component="cron-editor"] [data-ui-part="day-letter"] {
+  display: none;
+}
+@container cron-editor (max-width: 20rem) {
+  [data-ui-part="simple"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-ui-component="cron-editor"] [data-ui-part="day-full"] {
+    display: none;
+  }
+  [data-ui-component="cron-editor"] [data-ui-part="day-letter"] {
+    display: inline;
+  }
+  [data-ui-component="cron-editor"] .ui-cron-editor__days {
+    width: 100%;
+  }
+  [data-ui-component="cron-editor"]
+    .ui-cron-editor__days
+    [data-slot="toggle-group-item"] {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  [data-ui-part="next-runs"] ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ui-cron-editor__zone-popover {
+    width: min(22rem, calc(100vw - 1rem));
+  }
+}
+[data-ui-component="cron-editor"]
+  .ui-cron-editor__days
+  [data-slot="toggle-group-item"]:focus-visible {
+  /* The frame clips overflow, so draw the focus ring inside the item. */
+  position: relative;
+  z-index: 1;
+  outline-offset: -2px;
+}
+@container cron-editor (max-width: 13rem) {
+  [data-ui-component="cron-editor"] [data-ui-part="zone-offset"] {
+    display: none;
+  }
 }

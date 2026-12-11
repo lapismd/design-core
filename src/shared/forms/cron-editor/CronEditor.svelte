@@ -29,7 +29,8 @@
 
   let {
     id,
-    label = "Schedule",
+    label,
+    ariaLabel = "Cron schedule",
     description,
     value = $bindable("0 9 * * *"),
     timezone = $bindable("UTC"),
@@ -40,7 +41,11 @@
     onValueChange,
   }: {
     id: string;
+    /** Optional visible label; omit to render no header. */
     label?: string;
+    /** Accessible name for the control group when no visible label is given. */
+    ariaLabel?: string;
+    /** Optional help text shown under the label. */
     description?: string;
     /** Five-field cron expression. */
     value?: string;
@@ -85,6 +90,7 @@
           timeStyle: "short",
         }),
   );
+  const name = $derived(label ?? ariaLabel);
   const rawId = $derived(`${id}-raw`);
   const zoneId = $derived(`${id}-timezone`);
   const helpId = $derived(`${id}-help`);
@@ -125,19 +131,23 @@
 <div
   data-ui-component="cron-editor"
   data-ui-part="root"
+  role="group"
+  aria-label={name}
   data-disabled={disabled ? true : undefined}
 >
-  <div data-ui-part="header">
-    <Label for={rawId}>{label}</Label>
-    {#if description}<p id={helpId} data-ui-part="description">
-        {description}
-      </p>{/if}
-  </div>
+  {#if label || description}
+    <div data-ui-part="header">
+      {#if label}<Label for={rawId}>{label}</Label>{/if}
+      {#if description}<p id={helpId} data-ui-part="description">
+          {description}
+        </p>{/if}
+    </div>
+  {/if}
   <Tabs.Root
     value={tab}
     onValueChange={(next) => (picked = next === "raw" ? "raw" : "simple")}
   >
-    <Tabs.List aria-label={`${label} mode`}>
+    <Tabs.List aria-label={`${name} mode`}>
       <Tabs.Trigger value="simple" disabled={disabled || !simple}
         >Simple</Tabs.Trigger
       >
@@ -199,9 +209,13 @@
                   !blocked && patch({ weekdays: next.map(Number) })}
               >
                 {#each weekdays as day, index (day)}
-                  <ToggleGroup.Item value={String(index)} aria-label={day}
-                    >{day}</ToggleGroup.Item
-                  >
+                  <ToggleGroup.Item value={String(index)} aria-label={day}>
+                    <span data-ui-part="day-full" aria-hidden="true">{day}</span
+                    >
+                    <span data-ui-part="day-letter" aria-hidden="true"
+                      >{day[0]}</span
+                    >
+                  </ToggleGroup.Item>
                 {/each}
               </ToggleGroup.Root>
             </div>
@@ -271,6 +285,7 @@
         {/if}
         <Input
           id={rawId}
+          aria-label={label ? undefined : ariaLabel}
           class="ui-cron-editor__raw"
           spellcheck={false}
           autocomplete="off"
@@ -303,7 +318,7 @@
               type="button"
               role="combobox"
               class="ui-cron-editor__zone-trigger"
-              aria-label={`Timezone: ${timezone}`}
+              aria-label={`Timezone: ${timezone}${offset ? ` (${offset})` : ""}`}
               aria-expanded={zoneOpen}
               aria-invalid={zoneError ? true : undefined}
               disabled={blocked}
