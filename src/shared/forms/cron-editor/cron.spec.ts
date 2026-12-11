@@ -76,6 +76,35 @@ describe("simple cron mapping", () => {
       expect(fromSimple(s)).toBe(expr);
     }
   });
+  it("opens weekday schedules written as ranges, names, lists or 7 as weekly", () => {
+    for (const dow of [
+      "1-5",
+      "MON-FRI",
+      "1,2,3,4,5",
+      "1-5/1",
+      "mon,tue,wed,thu,fri",
+    ]) {
+      const expr = `0 9 * * ${dow}`;
+      const s = toSimple(expr);
+      expect(s, expr).toMatchObject({
+        mode: "weekly",
+        hour: 9,
+        minute: 0,
+        weekdays: [1, 2, 3, 4, 5],
+      });
+      expect(describeCron(expr), expr).toBe("Every weekday at 09:00");
+    }
+    expect(toSimple("30 8 * * 7,6")?.weekdays).toEqual([0, 6]);
+  });
+  it("keeps ranges and steps in hours or minutes unrepresentable", () => {
+    for (const expr of [
+      "0 9-17 * * 1-5",
+      "0-30 9 * * 1-5",
+      "*/10 9 * * 1-5",
+      "0 */2 * * 1-5",
+    ])
+      expect(toSimple(expr), expr).toBeNull();
+  });
   it("returns null when not representable", () => {
     for (const expr of [
       "*/7 * * * *",

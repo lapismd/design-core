@@ -67,6 +67,93 @@
     ).toHaveLength(5);
   }}>{#snippet template()}<Fixture initial="0 9-17 * * 1-5" />{/snippet}</Story
 >
+<Story
+  name="Weekday range opens Simple weekly"
+  play={async ({ canvas }) => {
+    await expect(canvas.getByRole("tab", { name: "Simple" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(canvas.getByText("Every weekday at 09:00")).toBeVisible();
+    for (const day of ["Mon", "Tue", "Wed", "Thu", "Fri"])
+      await expect(canvas.getByRole("button", { name: day })).toHaveAttribute(
+        "aria-pressed",
+        "true",
+      );
+    await expect(canvas.getByRole("button", { name: "Sat" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
+    await expect(canvas.getByTestId("cron-value")).toHaveTextContent(
+      "0 9 * * 1-5",
+    );
+  }}>{#snippet template()}<Fixture initial="0 9 * * 1-5" />{/snippet}</Story
+>
+<Story
+  name="Searchable timezone"
+  play={async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: /^Timezone/ }));
+    const body = within(document.body);
+    await userEvent.type(
+      await body.findByRole("combobox", { name: "Search timezones" }),
+      "london",
+    );
+    await userEvent.click(
+      await body.findByRole("option", { name: "Europe/London" }),
+    );
+    await expect(
+      canvas.getByRole("combobox", { name: "Timezone: Europe/London" }),
+    ).toBeVisible();
+    await expect(canvas.getByText("UTC+00:00")).toBeVisible();
+    await expect(canvas.getAllByRole("listitem")[0]).toHaveTextContent(
+      "5 Jan 2026, 09:00",
+    );
+    await userEvent.click(canvas.getByRole("combobox", { name: /^Timezone/ }));
+    await userEvent.type(
+      await body.findByRole("combobox", { name: "Search timezones" }),
+      "tokyo",
+    );
+    await userEvent.click(
+      await body.findByRole("option", { name: "Asia/Tokyo" }),
+    );
+    await expect(canvas.getByText("UTC+09:00")).toBeVisible();
+    await expect(canvas.getAllByRole("listitem")[0]).toHaveTextContent(
+      "6 Jan 2026, 09:00",
+    );
+  }}>{#snippet template()}<Fixture initial="0 9 * * 1-5" />{/snippet}</Story
+>
+<Story
+  name="Days group is clearly bounded"
+  play={async ({ canvas }) => {
+    const group = canvas.getByRole("group", { name: "Days" });
+    const style = getComputedStyle(group);
+    const parse = (color: string) => {
+      const c = document.createElement("canvas").getContext("2d")!;
+      c.fillStyle = "#000";
+      c.fillStyle = color;
+      c.fillRect(0, 0, 1, 1);
+      return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => {
+        const x = v / 255;
+        return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+      });
+    };
+    const lum = ([r, g, b]: number[]) =>
+      0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+    const ratio = (a: string, b: string) => {
+      const [hi, lo] = [lum(parse(a)), lum(parse(b))].sort((x, y) => y - x);
+      return (hi! + 0.05) / (lo! + 0.05);
+    };
+    await expect(
+      ratio(style.backgroundColor, "#ffffff"),
+    ).toBeGreaterThanOrEqual(3);
+    await expect(parseFloat(style.paddingLeft)).toBe(1);
+    await expect(parseFloat(style.borderTopLeftRadius)).toBeGreaterThan(0);
+    const on = canvas.getByRole("button", { name: "Mon" });
+    await expect(
+      ratio(getComputedStyle(on).backgroundColor, style.backgroundColor),
+    ).toBeGreaterThan(1.2);
+  }}>{#snippet template()}<Fixture />{/snippet}</Story
+>
 <Story name="Disabled"
   >{#snippet template()}<Fixture disabled />{/snippet}</Story
 >

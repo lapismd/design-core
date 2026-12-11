@@ -242,6 +242,7 @@ and persistence behavior are unchanged.
 
 ### Acceptance details
 
-- Simple mode MUST cover every-N-minutes, hourly, daily, weekly and monthly schedules, and Raw mode MUST remain available for any valid expression.
-- An expression Simple mode cannot represent MUST open in Raw with a visible notice and MUST NOT be rewritten; invalid cron or timezone MUST be reported with an alert and `aria-invalid`.
-- Next runs MUST be computed headlessly with standard day-of-month and day-of-week OR semantics, and disabled or read-only editors MUST NOT emit edits.
+- Simple mode MUST cover every-N-minutes, hourly, daily, weekly and monthly schedules, opening weekday ranges, lists, names and 7 as weekly; Raw MUST accept any valid expression.
+- An expression Simple cannot represent MUST open in Raw with a notice and MUST NOT be rewritten; invalid cron or timezone MUST show an alert and `aria-invalid`.
+- Next runs MUST use standard day-of-month and day-of-week OR semantics, render as a wrapping ordered grid, and weekday toggles MUST wrap without overlap; disabled or read-only editors MUST NOT emit edits.
+- Timezone MUST be a keyboard-accessible searchable command list of IANA zones plus UTC showing the offset, and MUST retain an incoming value absent from the list.

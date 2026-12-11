@@ -4,6 +4,15 @@
   import * as ToggleGroup from "../../shadcn/toggle-group/index.js";
   import { Input } from "../../shadcn/input/index.js";
   import { Label } from "../../shadcn/label/index.js";
+  import * as Popover from "../../shadcn/popover/index.js";
+  import * as Command from "../../shadcn/command/index.js";
+  import ChevronsUpDown from "@lucide/svelte/icons/chevrons-up-down";
+  import {
+    filterTimezones,
+    groupTimezones,
+    listTimezones,
+    timezoneOffset,
+  } from "./timezones.js";
   import CircleAlert from "@lucide/svelte/icons/circle-alert";
   import {
     cronError,
@@ -81,6 +90,24 @@
   const helpId = $derived(`${id}-help`);
   const errorId = $derived(`${id}-error`);
 
+  let zoneOpen = $state(false);
+  let zoneSearch = $state("");
+  const knownZones = $derived.by(() => {
+    const all = listTimezones();
+    return timezone && !all.includes(timezone) ? [timezone, ...all] : all;
+  });
+  const zoneGroups = $derived(
+    groupTimezones(filterTimezones(knownZones, zoneSearch)),
+  );
+  const offset = $derived(
+    zoneError ? "" : timezoneOffset(timezone, now ?? new Date()),
+  );
+  function chooseZone(zone: string) {
+    if (blocked) return;
+    timezone = zone;
+    zoneOpen = false;
+    zoneSearch = "";
+  }
   function commit(next: string) {
     if (blocked || next === value) return;
     value = next;
@@ -158,12 +185,13 @@
           </div>
         {:else}
           {#if form.mode === "weekly"}
-            <div data-ui-part="field">
+            <div data-ui-part="field" data-wide="true">
               <span id={`${id}-days`} data-ui-part="label">Days</span>
               <ToggleGroup.Root
                 type="multiple"
                 variant="outline"
                 size="sm"
+                class="ui-cron-editor__days"
                 aria-labelledby={`${id}-days`}
                 {disabled}
                 value={form.weekdays.map(String)}
@@ -266,16 +294,57 @@
   {#if showTimezone}
     <div data-ui-part="field">
       <Label for={zoneId}>Timezone</Label>
-      <Input
-        id={zoneId}
-        spellcheck={false}
-        autocomplete="off"
-        {disabled}
-        {readonly}
-        value={timezone}
-        aria-invalid={zoneError ? true : undefined}
-        oninput={(e) => !blocked && (timezone = e.currentTarget.value.trim())}
-      />
+      <Popover.Root bind:open={zoneOpen}>
+        <Popover.Trigger disabled={blocked}>
+          {#snippet child({ props })}
+            <button
+              {...props}
+              id={zoneId}
+              type="button"
+              role="combobox"
+              class="ui-cron-editor__zone-trigger"
+              aria-label={`Timezone: ${timezone}`}
+              aria-expanded={zoneOpen}
+              aria-invalid={zoneError ? true : undefined}
+              disabled={blocked}
+            >
+              <span>{timezone}</span>
+              <span data-ui-part="zone-offset">{offset}</span>
+              <ChevronsUpDown aria-hidden="true" />
+            </button>
+          {/snippet}
+        </Popover.Trigger>
+        <Popover.Content align="start" class="ui-cron-editor__zone-popover">
+          <Command.Root shouldFilter={false} loop label="Search timezones">
+            <Command.Input
+              bind:value={zoneSearch}
+              placeholder="Search city or region"
+            />
+            <Command.List>
+              {#each zoneGroups as group (group.region)}
+                <Command.Group
+                  value={group.region}
+                  heading={group.region === "Other" ? "UTC" : group.region}
+                  forceMount
+                >
+                  {#each group.zones as zone (zone)}
+                    <Command.Item
+                      value={zone}
+                      data-selected-zone={zone === timezone ? true : undefined}
+                      onSelect={() => chooseZone(zone)}
+                    >
+                      {zone.replace(/_/g, " ")}
+                    </Command.Item>
+                  {/each}
+                </Command.Group>
+              {/each}
+              {#if !zoneGroups.length}
+                <Command.Empty forceMount>No matching timezone.</Command.Empty>
+              {/if}
+            </Command.List>
+          </Command.Root>
+        </Popover.Content>
+      </Popover.Root>
     </div>
   {/if}
   {#if error || zoneError}

@@ -322,7 +322,7 @@ export function toSimple(expression: string): SimpleCron | null {
   if (hour === undefined) return null;
   if (fDom === "*" && fDow === "*")
     return { ...base, mode: "daily", minute, hour };
-  if (fDom === "*" && /^[\d,]+$/.test(fDow))
+  if (fDom === "*" && fDow !== "*")
     return { ...base, mode: "weekly", minute, hour, weekdays: c.dayOfWeek };
   if (fDow === "*" && /^\d+$/.test(fDom))
     return {
