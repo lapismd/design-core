@@ -34,6 +34,7 @@ Form inputs provide higher-level controlled editing patterns composed from share
 
 | File Path Input | `@lapismd/design-core/forms/file-path-input` | DC-FORM-049 |
 | Quantity Input | `@lapismd/design-core/forms/quantity-input` | DC-FORM-048 |
+| Cron Editor | `@lapismd/design-core/forms/cron-editor` | DC-FORM-050 |
 
 ## DC-FORM-006 — Shared Forms invariants
 
@@ -234,3 +235,13 @@ and persistence behavior are unchanged.
 - New typing, external values, disabling, read-only state and disposal MUST fence stale chooser results; failure MUST preserve the value and report through a host callback or accessible fallback.
 - Without a chooser the path MUST remain manually editable, a host suggestion provider MUST open a keyboard-operable command list from typing and the icon-only chooser, and disabled or read-only fields MUST not launch selection or emit edits.
 - Focus in either the path or Browse action MUST surround the complete control with one shared ring, retaining invalid-state indication and visible focus in forced colors.
+
+## DC-FORM-050 — Cron Editor
+
+**Requirement.** CronEditor MUST edit a five-field cron expression through Simple and Raw modes, keep the expression as the only authoritative value, and show a summary and upcoming runs in the selected IANA timezone.
+
+### Acceptance details
+
+- Simple mode MUST cover every-N-minutes, hourly, daily, weekly and monthly schedules, and Raw mode MUST remain available for any valid expression.
+- An expression Simple mode cannot represent MUST open in Raw with a visible notice and MUST NOT be rewritten; invalid cron or timezone MUST be reported with an alert and `aria-invalid`.
+- Next runs MUST be computed headlessly with standard day-of-month and day-of-week OR semantics, and disabled or read-only editors MUST NOT emit edits.

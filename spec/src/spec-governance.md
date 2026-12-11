@@ -215,7 +215,7 @@ packed production audits require zero findings under DC-PKG-009.
 
 ## Community component boundaries
 
-Community presentation families map to shadcn/data-and-feedback; QuantityInput maps to forms/inputs and composer suggestions and ThreadPanel map to Chat.
+Community presentation families map to shadcn/data-and-feedback; QuantityInput and CronEditor map to forms/inputs and composer suggestions and ThreadPanel map to Chat.
 InlineReference's codecs and editor lifecycle map to Chat; shared ReferenceChip
 mention appearance, removal controls and host profile previews additionally map
 to shadcn/data-and-feedback.

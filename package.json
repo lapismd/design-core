@@ -127,6 +127,7 @@
     "@codemirror/lang-json": "^6.0.2",
     "@codemirror/lang-markdown": "^6.5.2",
     "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/lang-sql": "^6.10.0",
     "@codemirror/lang-xml": "^6.1.0",
     "@codemirror/lang-yaml": "^6.1.3",
     "@codemirror/language": "^6.13.1",
@@ -331,6 +332,7 @@
     "./chat": "./src/shared/chat/index.ts",
     "./forms/avatar-picker": "./src/shared/forms/avatar-picker/index.ts",
     "./forms/quantity-input": "./src/shared/forms/quantity-input/index.ts",
+    "./forms/cron-editor": "./src/shared/forms/cron-editor/index.ts",
     "./forms/file-path-input": "./src/shared/forms/file-path-input/index.ts",
     "./shadcn/canvas-table": "./src/shared/shadcn/canvas-table/index.ts",
     "./shadcn/filter-builder": "./src/shared/shadcn/filter-builder/index.ts"
