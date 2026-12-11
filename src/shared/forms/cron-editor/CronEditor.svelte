@@ -92,6 +92,7 @@
   );
   const name = $derived(label ?? ariaLabel);
   const rawId = $derived(`${id}-raw`);
+  const listId = $derived(`${id}-timezone-list`);
   const zoneId = $derived(`${id}-timezone`);
   const helpId = $derived(`${id}-help`);
   const errorId = $derived(`${id}-error`);
@@ -333,9 +334,10 @@
           <Command.Root shouldFilter={false} loop label="Search timezones">
             <Command.Input
               bind:value={zoneSearch}
+              aria-controls={listId}
               placeholder="Search city or region"
             />
-            <Command.List>
+            <Command.List id={listId}>
               {#each zoneGroups as group (group.region)}
                 <Command.Group
                   value={group.region}

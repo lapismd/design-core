@@ -1,6 +1,6 @@
 <script module lang="ts">
   import { defineMeta } from "@storybook/addon-svelte-csf";
-  import { expect, userEvent, within } from "storybook/test";
+  import { expect, userEvent, waitFor, within } from "storybook/test";
   import CronEditor from "./CronEditor.svelte";
   import Fixture from "./CronEditor.stories.fixture.svelte";
   import { Basic } from "./CronEditor.example-sources.js";
@@ -251,6 +251,27 @@
       parseFloat(getComputedStyle(root).paddingLeft),
     ).toBeGreaterThan(0);
   }}>{#snippet template()}<Fixture narrow />{/snippet}</Story
+>
+<Story
+  name="Timezone search has a single focus frame"
+  play={async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("combobox", { name: /^Timezone/ }));
+    const input = await within(document.body).findByRole("combobox", {
+      name: "Search timezones",
+    });
+    await userEvent.click(input);
+    const frame = input.parentElement!;
+    const inner = getComputedStyle(input);
+    await expect(inner.outlineStyle).toBe("none");
+    await expect(parseFloat(inner.borderTopWidth)).toBe(0);
+    await expect(
+      inner.boxShadow.replace(/rgba?\([^)]*\)\s*(0px\s*){4}/g, "").trim(),
+    ).not.toMatch(/\d+px \d+px \d+px [1-9]/);
+    await waitFor(() => {
+      const ring = getComputedStyle(frame).boxShadow;
+      expect(ring).toMatch(/ [1-9]\d*(\.\d+)?px(,|$)/);
+    });
+  }}>{#snippet template()}<Fixture />{/snippet}</Story
 >
 <Story name="Disabled"
   >{#snippet template()}<Fixture disabled />{/snippet}</Story
