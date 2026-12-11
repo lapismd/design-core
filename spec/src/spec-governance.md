@@ -1,5 +1,11 @@
 # Specification governance
 
+Existing dependency version updates and lockfile refreshes MAY omit canonical
+edits for every author on PRs and main. Complete before/after content determines
+the exemption; implementation, scripts, identities and dependency scope changes
+retain mapped requirements. Functional, audit, packaging and release gates remain
+required. Manifests and lockfiles own current versions.
+
 DC-TOOL-009 protects `.github/development-audit-policy.json` under Tooling.
 Disabled proposal data cannot replace the required audit or explicit HIGH decision.
 
