@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.18.0
+
+### Minor Changes
+
+- [#120](https://github.com/lapismd/design-core/pull/120) [`337b809`](https://github.com/lapismd/design-core/commit/337b809c0d1783b692c5607f4c4184cd42879848) Thanks [@stevejuma](https://github.com/stevejuma)! - Add `ConditionEditor` and `ConditionList` (`@lapismd/design-core/forms/condition-editor`): a domain-free editor for workflow condition expressions built on Search Filter Input custom mode, with token highlighting, conservative diagnostics, scope-driven completion and hover, debounced host validation and a sample test panel. Search Filter Input gains an optional `errorId` that describes the editor while it is invalid.
+
 ## 0.17.1
 
 ### Patch Changes
