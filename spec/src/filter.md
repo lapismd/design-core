@@ -79,7 +79,7 @@ checks the live option rectangle against the owner document's topmost hit target
 
 - Custom mode MUST omit the filter grammar, predicate chips and filter field completion.
 - Updating extensions MUST preserve the editor document, selection and undo history.
-- Custom and filter modes MUST share controlled values, accessible errors, keyboard behavior and owner-document popup disposal.
+- Custom and filter modes MUST share controlled values, accessible errors, keyboard behavior and owner-document popup disposal; an optional `errorId` MUST identify the alert and describe the editor while it is invalid.
 - CodeMirror queries MUST preserve multiple lines and expose multiline semantics; `focusAppearance="borderless"` MUST remove focused input chrome while retaining the caret, and invalid inputs MUST have a tinted error background with a spaced diagnostic.
 
 ## Standalone structured editing

@@ -35,6 +35,11 @@ Form inputs provide higher-level controlled editing patterns composed from share
 | File Path Input | `@lapismd/design-core/forms/file-path-input` | DC-FORM-049 |
 | Quantity Input | `@lapismd/design-core/forms/quantity-input` | DC-FORM-048 |
 | Cron Editor | `@lapismd/design-core/forms/cron-editor` | DC-FORM-050 |
+| Condition Editor | `@lapismd/design-core/forms/condition-editor` | DC-CND-001 |
+| Condition List | `@lapismd/design-core/forms/condition-editor` | DC-CND-002 |
+| Condition completion | `@lapismd/design-core/forms/condition-editor` | DC-CND-003 |
+| Condition validation | `@lapismd/design-core/forms/condition-editor` | DC-CND-004 |
+| Condition test panel | `@lapismd/design-core/forms/condition-editor` | DC-CND-005 |
 
 ## DC-FORM-006 — Shared Forms invariants
 
@@ -246,3 +251,59 @@ and persistence behavior are unchanged.
 - An expression Simple cannot represent MUST open in Raw with a notice and MUST NOT be rewritten; invalid cron or timezone MUST show an alert and `aria-invalid`.
 - Next runs MUST use standard day-of-month and day-of-week OR semantics, render as a wrapping ordered grid, and weekday toggles MUST wrap without overlap and collapse to labelled single letters in narrow containers; disabled or read-only editors MUST NOT emit edits.
 - Timezone MUST be a keyboard-accessible searchable command list of IANA zones plus UTC showing the offset, and MUST retain an incoming value absent from the list, with a search input drawing no focus indicator beyond its frame.
+
+## DC-CND-001 — Condition Editor
+
+**Requirement.** ConditionEditor MUST edit one boolean expression string in the workflow condition language as a domain-free control built on Search Filter Input custom mode, with cheap client-side highlighting and conservative diagnostics.
+
+### Acceptance details
+
+- Strings, numbers, `true`, `false`, `null`, `in`, operators, roots, members and functions MUST be highlighted through public `--ui-condition-editor-*` tokens.
+- Unbalanced parentheses, brackets or quotes, unexpected characters, unknown roots or functions, wrong function arity, a trailing operator and source over 4096 bytes MUST be reported as inline diagnostics.
+- A construct the conservative grammar cannot disprove MUST NOT be rejected.
+- Diagnostics MUST set `aria-invalid` and appear in an alert that describes the editor through `aria-describedby`.
+
+## DC-CND-002 — Condition List
+
+**Requirement.** ConditionList MUST edit workflow `when` conditions as a Filter Builder style tree of rows and nested groups, each group matching All, Any or None, and write the result to a flat string array.
+The array MUST round-trip: an All root keeps one entry per row, and Any, None and nested groups are written as parenthesised `&&`, `||` and `!` expressions.
+
+### Acceptance details
+
+- Each row MUST be named by position, keep its editor state when siblings move, and emit the complete updated array through one callback, skipping empty rows, while a disabled list MUST NOT emit edits.
+- Move up and move down MUST be disabled at the list ends, remove MUST name its row, and add MUST append and focus an empty condition or group.
+- The layout MUST follow the Filter Builder: bordered, padded container, counted header, `if`, `and`, `or` and `nor` join labels, borderless bold group match select and a muted add action.
+- An icon-only reset action in the header MUST clear every condition and group.
+
+## DC-CND-003 — Condition completion and hover
+
+**Requirement.** ConditionEditor MUST offer keyboard-accepted completion and hover help from a host-supplied scope tree of readable names.
+
+### Acceptance details
+
+- Completion MUST offer roots, scope members for the dotted path before the cursor, functions, `in`, `true`, `false` and `null`.
+- Scope members MUST rank above functions and keywords and show their type and description.
+- Completion MUST NOT open inside a string and MUST open without a prefix only on explicit request.
+- Hover over a path found in the scope MUST show its name, type and description.
+
+## DC-CND-004 — Condition host validation
+
+**Requirement.** ConditionEditor MUST run an optional host-owned `validate` check, debounced and fenced against stale results, and report its state accessibly.
+
+### Acceptance details
+
+- Without `validate` the state MUST read Unchecked; with it the state MUST read Checking, Valid or Invalid.
+- A host failure MUST mark its range, set `aria-invalid` and appear in the described alert.
+- A result for a superseded source MUST be ignored.
+- The host check MUST NOT run while client diagnostics report an error, an empty source or a disabled editor.
+
+## DC-CND-005 — Condition test panel
+
+**Requirement.** ConditionEditor MUST show a sample panel when the host supplies `test`, evaluating the condition only through that callback.
+
+### Acceptance details
+
+- The editable sample JSON MUST default from `sampleSchema` or `sample`, and invalid JSON MUST be rejected locally with `aria-invalid`.
+- The result MUST read True, False or Error with the host message, and any other value MUST read as an error.
+- A stale run MUST be ignored and editing the condition or sample MUST clear the result.
+- A disabled editor, an empty source or a client diagnostic MUST disable running.

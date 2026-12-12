@@ -55,6 +55,7 @@
     showClearButton = true,
     clearSearchLabel = "Clear search",
     error = null,
+    errorId = undefined,
     editorExtensions = [],
     filterSyntax = undefined,
     onValueChange = () => {},
@@ -77,6 +78,8 @@
     showClearButton?: boolean;
     clearSearchLabel?: string;
     error?: string | null;
+    /** Id for the error alert; the editor is described by it while invalid. */
+    errorId?: string;
     editorExtensions?: Extension[];
     filterSyntax?: SearchFilterSyntax;
     onValueChange?: (value: string) => void;
@@ -243,6 +246,7 @@
       "aria-multiline": "true",
       "aria-invalid": error ? "true" : "false",
       ...(inputId ? { id: inputId } : {}),
+      ...(error && errorId ? { "aria-describedby": errorId } : {}),
     });
   }
 
@@ -397,6 +401,7 @@
         {disabled}
         aria-label={ariaLabel}
         aria-invalid={error ? "true" : undefined}
+        aria-describedby={error && errorId ? errorId : undefined}
         autocomplete="off"
         spellcheck="false"
         oninput={handlePlainInput}
@@ -423,7 +428,11 @@
     {/if}
   </div>
   {#if error}
-    <p class="ui-form-control-error cv-search-filter-bar__error" role="alert">
+    <p
+      id={errorId}
+      class="ui-form-control-error cv-search-filter-bar__error"
+      role="alert"
+    >
       {error}
     </p>
   {/if}

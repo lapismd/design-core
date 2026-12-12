@@ -333,6 +333,7 @@
     "./forms/avatar-picker": "./src/shared/forms/avatar-picker/index.ts",
     "./forms/quantity-input": "./src/shared/forms/quantity-input/index.ts",
     "./forms/cron-editor": "./src/shared/forms/cron-editor/index.ts",
+    "./forms/condition-editor": "./src/shared/forms/condition-editor/index.ts",
     "./forms/file-path-input": "./src/shared/forms/file-path-input/index.ts",
     "./shadcn/canvas-table": "./src/shared/shadcn/canvas-table/index.ts",
     "./shadcn/filter-builder": "./src/shared/shadcn/filter-builder/index.ts"
