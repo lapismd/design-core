@@ -130,6 +130,10 @@
   display: grid;
   gap: var(--ui-condition-list-gap, 0.5rem);
   min-width: 0;
+  box-sizing: border-box;
+  padding: var(--ui-condition-list-padding, 0.75rem);
+  border: 1px solid var(--ui-condition-list-border, var(--border));
+  border-radius: var(--ui-condition-list-radius, var(--radius));
   color: var(--popover-foreground);
   background: var(--ui-condition-list-background, var(--popover));
   font-family: var(--font-sans);
