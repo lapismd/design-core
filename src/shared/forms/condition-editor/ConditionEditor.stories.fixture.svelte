@@ -93,7 +93,6 @@
     {scope}
     {disabled}
   />
-  <span data-testid="values">{JSON.stringify(values)}</span>
 {:else}
   <ConditionEditor
     bind:value
@@ -103,7 +102,58 @@
     {...withValidate ? { validate, validateDelay: 20 } : {}}
     {...withTest ? { test, sampleSchema } : {}}
   />
-  <span data-testid="value">{value}</span>
 {/if}
-<span data-testid="changes">{changes}</span>
-<span data-testid="validations">{validations}</span>
+<dl class="fixture-output" aria-label="Story output">
+  <div class="fixture-output__block">
+    <dt>{list ? "when" : "expression"}</dt>
+    {#if list}
+      <dd><pre data-testid="values">{JSON.stringify(values, null, 2)}</pre></dd>
+    {:else}
+      <dd><pre data-testid="value">{value}</pre></dd>
+    {/if}
+  </div>
+  <div class="fixture-output__stat">
+    <dt>Changes</dt>
+    <dd data-testid="changes">{changes}</dd>
+  </div>
+  <div class="fixture-output__stat">
+    <dt>Validations</dt>
+    <dd data-testid="validations">{validations}</dd>
+  </div>
+</dl>
+
+<style>
+  .fixture-output {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    font-size: 0.8125rem;
+  }
+  .fixture-output > div {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--muted);
+  }
+  .fixture-output__block {
+    flex: 1 1 100%;
+  }
+  .fixture-output dt {
+    margin-bottom: 0.25rem;
+    color: var(--muted-foreground);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .fixture-output dd {
+    margin: 0;
+  }
+  .fixture-output pre {
+    margin: 0;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+</style>
