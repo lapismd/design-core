@@ -265,14 +265,15 @@ and persistence behavior are unchanged.
 
 ## DC-CND-002 — Condition List
 
-**Requirement.** ConditionList MUST edit an ordered list of condition strings for workflow-level `when` clauses, with one ConditionEditor per row and keyboard-operable add, remove and reorder actions.
+**Requirement.** ConditionList MUST edit workflow `when` conditions as a Filter Builder style tree of rows and nested groups, each group matching All, Any or None, and write the result to a flat string array.
+The array MUST round-trip: an All root keeps one entry per row, and Any, None and nested groups are written as parenthesised `&&`, `||` and `!` expressions.
 
 ### Acceptance details
 
-- Each row MUST be named by position, keep its editor state when siblings move, and emit the complete updated string array through one callback; shared editor props MUST pass through to every row, and a disabled list MUST NOT emit edits.
-- Move up and move down MUST be disabled at the list ends, and remove MUST name its row.
-- Add MUST append and focus an empty condition, rendered as a muted action under the rows.
-- The list MUST follow the Filter Builder layout, with a counted header and `if` and `and` join labels showing that every row must hold.
+- Each row MUST be named by position, keep its editor state when siblings move, and emit the complete updated array through one callback, skipping empty rows, while a disabled list MUST NOT emit edits.
+- Move up and move down MUST be disabled at the list ends, remove MUST name its row, and add MUST append and focus an empty condition or group.
+- The layout MUST follow the Filter Builder: bordered, padded container, counted header, `if`, `and`, `or` and `nor` join labels, borderless bold group match select and a muted add action.
+- An icon-only reset action in the header MUST clear every condition and group.
 
 ## DC-CND-003 — Condition completion and hover
 

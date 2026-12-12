@@ -1,6 +1,14 @@
 export { default as ConditionEditor } from "./ConditionEditor.svelte";
 export { default as ConditionList } from "./ConditionList.svelte";
 export {
+  conditionsToEntries,
+  entriesToConditions,
+  serializeCondition,
+  type ConditionGroupTree,
+  type ConditionMatch,
+  type ConditionTree,
+} from "./condition-compose.js";
+export {
   CONDITION_FUNCTIONS,
   CONDITION_MAX_BYTES,
   CONDITION_ROOTS,
