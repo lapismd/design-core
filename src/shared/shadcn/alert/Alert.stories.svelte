@@ -123,3 +123,30 @@
     </Alert.Root>
   {/snippet}
 </Story>
+
+<Story
+  name="Lapis destructive callout in dark mode"
+  tags={["visual-pending"]}
+  globals={{ theme: "lapis", colorMode: "dark" }}
+  parameters={{
+    docs: {
+      source: { code: DestructiveDescription, language: "tsx", type: "code" },
+    },
+  }}
+  play={async ({ canvas }) => {
+    await expect(canvas.getByRole("alert")).toHaveAttribute(
+      "data-variant",
+      "destructive",
+    );
+    await expect(canvas.getByText("Request refused")).toBeVisible();
+  }}
+>
+  {#snippet template()}
+    <Alert.Root variant="destructive">
+      <Alert.Title>Request refused</Alert.Title>
+      <Alert.Description
+        >Your prompt was not sent. Retain the draft and try again.</Alert.Description
+      >
+    </Alert.Root>
+  {/snippet}
+</Story>

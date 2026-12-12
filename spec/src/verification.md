@@ -1,5 +1,7 @@
 # Verification
 
+Destructive Alert Lapis dark-theme contrast: [focused regression](../records/2026-12-12-alert-contrast.md).
+
 Core 0.7.3 is published with the qualified reader/Swipe repairs and the
 user-authorized shared Bits UI 2.20.2 patch under DC-PKG-009 and DC-ARCH-005.
 Every actual consumer root must apply the same checksum-bound patch explicitly.

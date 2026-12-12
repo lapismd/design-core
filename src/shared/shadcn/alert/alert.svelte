@@ -108,7 +108,7 @@
         color: var(--ui-alert-foreground, var(--card-foreground));
       }
       [data-ui-component="alert"][data-ui-part="alert"][data-variant="destructive"] {
-        color: var(--destructive);
+        color: color-mix(in srgb, var(--destructive) 55%, var(--foreground));
       }
       [data-ui-component="alert"][data-ui-part="alert-description"] {
         color: var(--muted-foreground);
@@ -138,7 +138,7 @@
           [data-ui-component="alert"][data-ui-part="alert"][data-variant="destructive"]
             > *
         )[data-slot="alert-description"] {
-        color: var(--destructive);
+        color: color-mix(in srgb, var(--destructive) 55%, var(--foreground));
       }
       @media (min-width: 48rem) {
         [data-ui-component="alert"][data-ui-part="alert-description"] {
