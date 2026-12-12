@@ -71,7 +71,9 @@ Warning-tag labels MUST retain at least 4.5:1 contrast on Lapis light and dark s
 
 **Requirement.** The Alert family MUST announce contextual feedback with semantic title, description, and visual variants.
 
-### Acceptance details
+#Destructive callout titles, descriptions and inherited metadata retain readable contrast in the Lapis dark theme as well as the default theme, including lightly tinted card backgrounds.
+
+## Acceptance details
 
 - The public boundary is `@lapismd/design-core/shadcn/alert`.
 - An alert with a leading SVG MUST align its title in the second grid column without group marker classes.
