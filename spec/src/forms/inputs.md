@@ -269,10 +269,10 @@ and persistence behavior are unchanged.
 
 ### Acceptance details
 
-- Each row MUST be named by position, keep its editor state when siblings move, and emit the complete updated string array through one callback.
+- Each row MUST be named by position, keep its editor state when siblings move, and emit the complete updated string array through one callback; shared editor props MUST pass through to every row, and a disabled list MUST NOT emit edits.
 - Move up and move down MUST be disabled at the list ends, and remove MUST name its row.
-- Add MUST append and focus an empty condition.
-- Shared editor props MUST pass through to every row, and a disabled list MUST NOT emit edits.
+- Add MUST append and focus an empty condition, rendered as a muted action under the rows.
+- The list MUST follow the Filter Builder layout, with a counted header and `if` and `and` join labels showing that every row must hold.
 
 ## DC-CND-003 — Condition completion and hover
 

@@ -3,6 +3,7 @@
   import ArrowDown from "@lucide/svelte/icons/arrow-down";
   import ArrowUp from "@lucide/svelte/icons/arrow-up";
   import Plus from "@lucide/svelte/icons/plus";
+  import ListFilter from "@lucide/svelte/icons/list-filter";
   import Trash2 from "@lucide/svelte/icons/trash-2";
   import { Button } from "../../shadcn/button/index.js";
   import ConditionEditor from "./ConditionEditor.svelte";
@@ -21,6 +22,12 @@
     ariaLabel = "Conditions",
     rowLabel = "Condition",
     addLabel = "Add condition",
+    /** Heading shown with the count; hidden when empty text. */
+    title = "Conditions",
+    /** Label before the first row. */
+    firstJoin = "if",
+    /** Label before every later row; all rows must hold. */
+    join = "and",
     emptyText = "No conditions. The workflow always runs.",
     ...editorProps
   }: EditorProps & {
@@ -34,6 +41,9 @@
     /** Prefix for each row name; rows are named `<rowLabel> <n>`. */
     rowLabel?: string;
     addLabel?: string;
+    title?: string;
+    firstJoin?: string;
+    join?: string;
     emptyText?: string;
   } = $props();
 
@@ -97,12 +107,21 @@
   role="group"
   aria-label={ariaLabel}
 >
+  {#if title}
+    <div data-ui-part="header">
+      <strong><ListFilter aria-hidden="true" />{title}</strong>
+      <span data-ui-part="count">{value.length}</span>
+    </div>
+  {/if}
   {#if value.length === 0}
     <p data-ui-part="empty">{emptyText}</p>
   {:else}
     <ol data-ui-part="rows">
       {#each value as condition, index (rowKeys[index])}
         <li data-ui-part="row">
+          <span data-ui-part="join" aria-hidden="true"
+            >{index === 0 ? firstJoin : join}</span
+          >
           <div data-ui-part="row-editor">
             <ConditionEditor
               {...editorProps}
@@ -151,7 +170,7 @@
     </ol>
   {/if}
   <div data-ui-part="list-actions">
-    <Button type="button" variant="outline" size="sm" {disabled} onclick={add}
+    <Button type="button" variant="ghost" size="sm" {disabled} onclick={add}
       ><Plus aria-hidden="true" />{addLabel}</Button
     >
   </div>
