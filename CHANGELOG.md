@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.17.0
+
+### Minor Changes
+
+- [#116](https://github.com/lapismd/design-core/pull/116) [`c008196`](https://github.com/lapismd/design-core/commit/c008196f2c61124c717bd72446f725d405e05b30) Thanks [@stevejuma](https://github.com/stevejuma)! - Add the `CronEditor` form family (`@lapismd/design-core/forms/cron-editor`) with Simple and Raw modes, headless cron parsing and next-run helpers, and add `sql`/`sqlite` language aliases to the Code Editor.
+
 ## 0.16.0
 
 ### Minor Changes
