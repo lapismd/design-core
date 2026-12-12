@@ -21,7 +21,7 @@ Fetched `main@release-https` at 0.17.0 before this repair. No open Dependabot pu
 | Workspace                      | Disposition                                                                      |
 | ------------------------------ | -------------------------------------------------------------------------------- |
 | activity-regression            | Checkout absent; retained and excluded.                                          |
-| alert-contrast-20261212        | dirty; 1 nonempty commits outside fetched main; unrelated to Alert and excluded. |
+| alert-contrast-20261212        | Current Alert repair and release workspace; included.                            |
 | catalog-package                | Checkout absent; retained and excluded.                                          |
 | column-fit-contents-20261025   | Checkout absent; retained and excluded.                                          |
 | composer-lifetime              | Checkout absent; retained and excluded.                                          |
@@ -49,3 +49,7 @@ Fetched `main@release-https` at 0.17.0 before this repair. No open Dependabot pu
 | required-release-20261031      | Checkout absent; retained and excluded.                                          |
 | swipe-lifetime-20261025        | Checkout absent; retained and excluded.                                          |
 | swipe-package-20261025         | Checkout absent; retained and excluded.                                          |
+
+## Qualification
+
+Source repair PR #118 merged as `2eca4ecdcb75f9b678ae8ff85c843f0f9d1d9a7e`. All eleven hosted CI jobs passed on exact head `bd7a0f47f51b7bd1e6e019c114a69a2ee6c9dcbe`, including full interaction/accessibility and Chromium/WebKit pointer acceptance. Version PR #119 advances only the patch release and this receipt. Publication, provenance and Maintenance registry-consumer acceptance remain subsequent gates.

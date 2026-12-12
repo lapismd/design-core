@@ -1,5 +1,11 @@
 # @lapismd/design-core
 
+## 0.17.1
+
+### Patch Changes
+
+- [#118](https://github.com/lapismd/design-core/pull/118) [`188ea04`](https://github.com/lapismd/design-core/commit/188ea04beedc65f40151dbbdd7199abccf94caa3) Thanks [@stevejuma](https://github.com/stevejuma)! - Keep destructive Alert titles, descriptions and inherited metadata readable in Lapis dark mode by combining destructive and foreground semantics.
+
 ## 0.17.0
 
 ### Minor Changes
