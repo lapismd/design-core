@@ -413,6 +413,10 @@
       "requirement": "DC-FORM-050"
     },
     {
+      "name": "./forms/condition-editor",
+      "requirement": "DC-CND-001"
+    },
+    {
       "name": "./forms/file-path-input",
       "requirement": "DC-FORM-049"
     },
@@ -1137,6 +1141,14 @@
     {
       "name": "UI Forms/Cron Editor",
       "requirement": "DC-FORM-050"
+    },
+    {
+      "name": "UI Forms/Condition Editor",
+      "requirement": "DC-CND-001"
+    },
+    {
+      "name": "UI Forms/Condition List",
+      "requirement": "DC-CND-002"
     },
     {
       "name": "Chat/Thread Panel",

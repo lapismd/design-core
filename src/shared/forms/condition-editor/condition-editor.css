@@ -1,0 +1,160 @@
+[data-ui-component="condition-editor"] {
+  display: grid;
+  gap: var(--ui-condition-editor-gap, 0.5rem);
+  min-width: 0;
+  color: var(--ui-condition-editor-foreground, var(--foreground));
+}
+[data-ui-component="condition-editor"] [data-ui-part="input"] {
+  min-width: 0;
+  font-family: var(
+    --ui-condition-editor-font,
+    var(--font-mono, ui-monospace, monospace)
+  );
+  font-size: var(--ui-condition-editor-font-size, 0.85rem);
+}
+[data-ui-component="condition-editor"] [data-ui-part="status"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ui-condition-editor-muted, var(--muted-foreground));
+}
+[data-ui-component="condition-editor"] [data-ui-part="status-dot"] {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(
+    --ui-condition-editor-status-unchecked,
+    var(--muted-foreground)
+  );
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="status"][data-state="valid"]
+  [data-ui-part="status-dot"] {
+  background: var(--ui-condition-editor-status-valid, oklch(0.6 0.15 150));
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="status"][data-state="invalid"]
+  [data-ui-part="status-dot"] {
+  background: var(--ui-condition-editor-status-invalid, var(--destructive));
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="status"][data-state="checking"]
+  [data-ui-part="status-dot"] {
+  background: var(--ui-condition-editor-status-checking, var(--primary));
+}
+[data-ui-component="condition-editor"] [data-ui-part="test"] {
+  display: grid;
+  gap: 0.375rem;
+  padding: var(--ui-condition-editor-test-padding, 0.75rem);
+  border: 1px solid var(--ui-condition-editor-border, var(--border));
+  border-radius: var(--ui-condition-editor-radius, var(--radius, 0.5rem));
+}
+[data-ui-component="condition-editor"] [data-ui-part="test-title"],
+[data-ui-component="condition-editor"] [data-ui-part="sample-label"] {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+[data-ui-component="condition-editor"] [data-ui-part="sample"] {
+  font-family: var(
+    --ui-condition-editor-font,
+    var(--font-mono, ui-monospace, monospace)
+  );
+  font-size: 0.8rem;
+  min-height: 5rem;
+  resize: vertical;
+}
+[data-ui-component="condition-editor"] [data-ui-part="test-actions"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+[data-ui-component="condition-editor"] [data-ui-part="result"] {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="result"][data-result="true"] {
+  color: var(--ui-condition-editor-result-true, oklch(0.45 0.14 150));
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="result"][data-result="false"] {
+  color: var(--ui-condition-editor-result-false, oklch(0.45 0.1 60));
+}
+[data-ui-component="condition-editor"]
+  [data-ui-part="result"][data-result="error"] {
+  color: var(--ui-condition-editor-result-error, var(--destructive));
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--string {
+  color: var(--ui-condition-editor-string, #92400e);
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--number,
+[data-ui-component="condition-editor"] .ui-condition-editor__token--literal {
+  color: var(--ui-condition-editor-constant, #0e726a);
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--keyword {
+  color: var(--ui-condition-editor-keyword, #5b21b6);
+  font-weight: 600;
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--root {
+  color: var(--ui-condition-editor-root, #075985);
+  font-weight: 600;
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--member {
+  color: var(--ui-condition-editor-member, #1d4ed8);
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--function {
+  color: var(--ui-condition-editor-function, #6b21a8);
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--operator,
+[data-ui-component="condition-editor"]
+  .ui-condition-editor__token--punctuation {
+  color: var(--ui-condition-editor-operator, var(--muted-foreground));
+}
+[data-ui-component="condition-editor"] .ui-condition-editor__token--invalid {
+  color: var(--ui-condition-editor-invalid, var(--destructive));
+}
+.ui-condition-editor__hover {
+  padding: 0.375rem 0.5rem;
+  max-width: 20rem;
+  font-size: 0.8rem;
+}
+.ui-condition-editor__hover p {
+  margin: 0.25rem 0 0;
+}
+[data-ui-component="condition-list"] {
+  display: grid;
+  gap: var(--ui-condition-list-gap, 0.5rem);
+  min-width: 0;
+}
+[data-ui-component="condition-list"] [data-ui-part="rows"] {
+  display: grid;
+  gap: var(--ui-condition-list-row-gap, 0.75rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-ui-component="condition-list"] [data-ui-part="row"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.5rem;
+}
+[data-ui-component="condition-list"] [data-ui-part="row-editor"] {
+  min-width: 0;
+}
+[data-ui-component="condition-list"] [data-ui-part="row-actions"] {
+  display: flex;
+  gap: 0.125rem;
+}
+[data-ui-component="condition-list"] [data-ui-part="empty"] {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--ui-condition-list-muted, var(--muted-foreground));
+}
+[data-ui-component="condition-list"] [data-ui-part="list-actions"] {
+  display: flex;
+}
