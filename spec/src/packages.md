@@ -10,7 +10,7 @@ Routine version updates do not require changes to this specification contract.
 
 <!-- dependency-intake:framework-registry:end -->
 
-Source package version: `0.16.0` (`@lapismd/design-core`).
+Source package version: `0.17.0` (`@lapismd/design-core`).
 
 The DC-TOOL-006 runtime guard binds the source-owned root version/changelog
 command, canonical-version helper, pnpm and formatter policy. Native version
