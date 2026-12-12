@@ -2,6 +2,7 @@ import { java } from "@codemirror/lang-java";
 import { javascript } from "@codemirror/lang-javascript";
 import { json } from "@codemirror/lang-json";
 import { python } from "@codemirror/lang-python";
+import { sql } from "@codemirror/lang-sql";
 import { StreamLanguage } from "@codemirror/language";
 import { kotlin } from "@codemirror/legacy-modes/mode/clike";
 import type { Extension } from "@codemirror/state";
@@ -16,6 +17,7 @@ export const codeEditorLanguageAliases = {
   python: ["python", "py"],
   java: ["java"],
   kotlin: ["kotlin", "kt", "kts"],
+  sql: ["sql", "sqlite"],
   mermaid: ["mermaid"],
 } as const;
 
@@ -51,6 +53,12 @@ export function createCodeEditorLanguageExtension(language: string): Extension {
     )
   )
     return python();
+  if (
+    codeEditorLanguageAliases.sql.includes(
+      normalized as (typeof codeEditorLanguageAliases.sql)[number],
+    )
+  )
+    return sql();
   if (codeEditorLanguageAliases.java.includes(normalized as "java"))
     return java();
   if (

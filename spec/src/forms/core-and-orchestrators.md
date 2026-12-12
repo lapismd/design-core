@@ -5,6 +5,8 @@ FilePathInput joins the Forms barrel and focused `forms/file-path-input` export;
 QuantityInput is exported from the Forms barrel and its focused entry point;
 its canonical unit and draft contract remains owned by DC-FORM-048 in inputs.
 
+CronEditor is exported from the Forms barrel and `forms/cron-editor`; its schedule contract is owned by DC-FORM-050 in inputs.
+
 Forms core supplies manual and config-driven controlled rendering. Orchestrators add structured text and review workflows without owning persistence. Cross-family composition follows the canonical [`Forms guidance`](guidance.md).
 Masked secrets use the Password Input family under Forms / Inputs rather than these orchestrators.
 

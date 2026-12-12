@@ -324,8 +324,8 @@ the theme's destructive background color retain their existing roles.
 
 Community presentation additions use native component-owned CSS. Public tokens
 use --ui-avatar-group-_, --ui-author-card-_, --ui-reference-chip-_,
---ui-link-preview-_, --ui-spoiler-_, --ui-relative-time-_, --ui-quantity-input-_
-and --ui-thread-_ prefixes; defaults retain jj-store geometry and semantic
+--ui-link-preview-_, --ui-spoiler-_, --ui-relative-time-_, --ui-quantity-input-_, --ui-cron-editor-_
+and --ui-thread-\_ prefixes; defaults retain jj-store geometry and semantic
 colours. Composer suggestions use the public CodeMirror completion surface.
 
 AuthorCard's default md trigger uses `--ui-author-card-avatar-size` (2.25rem),

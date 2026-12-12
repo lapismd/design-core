@@ -34,6 +34,7 @@ Form inputs provide higher-level controlled editing patterns composed from share
 
 | File Path Input | `@lapismd/design-core/forms/file-path-input` | DC-FORM-049 |
 | Quantity Input | `@lapismd/design-core/forms/quantity-input` | DC-FORM-048 |
+| Cron Editor | `@lapismd/design-core/forms/cron-editor` | DC-FORM-050 |
 
 ## DC-FORM-006 — Shared Forms invariants
 
@@ -234,3 +235,14 @@ and persistence behavior are unchanged.
 - New typing, external values, disabling, read-only state and disposal MUST fence stale chooser results; failure MUST preserve the value and report through a host callback or accessible fallback.
 - Without a chooser the path MUST remain manually editable, a host suggestion provider MUST open a keyboard-operable command list from typing and the icon-only chooser, and disabled or read-only fields MUST not launch selection or emit edits.
 - Focus in either the path or Browse action MUST surround the complete control with one shared ring, retaining invalid-state indication and visible focus in forced colors.
+
+## DC-FORM-050 — Cron Editor
+
+**Requirement.** CronEditor MUST edit a five-field cron expression through Simple and Raw modes, keep the expression as the only authoritative value, render its header only when a label or description is supplied while staying named by `ariaLabel`, and show a summary and upcoming runs in the selected IANA timezone.
+
+### Acceptance details
+
+- Simple mode MUST cover every-N-minutes, hourly, daily, weekly and monthly schedules, opening weekday ranges, lists, names and 7 as weekly; Raw MUST accept any valid expression.
+- An expression Simple cannot represent MUST open in Raw with a notice and MUST NOT be rewritten; invalid cron or timezone MUST show an alert and `aria-invalid`.
+- Next runs MUST use standard day-of-month and day-of-week OR semantics, render as a wrapping ordered grid, and weekday toggles MUST wrap without overlap and collapse to labelled single letters in narrow containers; disabled or read-only editors MUST NOT emit edits.
+- Timezone MUST be a keyboard-accessible searchable command list of IANA zones plus UTC showing the offset, and MUST retain an incoming value absent from the list, with a search input drawing no focus indicator beyond its frame.

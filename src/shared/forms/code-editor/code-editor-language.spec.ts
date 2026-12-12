@@ -18,6 +18,11 @@ describe("CodeEditor languages", () => {
     }
   });
 
+  it("resolves SQL and SQLite aliases to a parser", () => {
+    expect(codeEditorLanguageAliases.sql).toEqual(["sql", "sqlite"]);
+    expect(createCodeEditorLanguageExtension(" SQLite ")).not.toEqual([]);
+  });
+
   it("normalizes aliases and leaves plain text without a parser", () => {
     expect(normalizeCodeEditorLanguage(" TypeScript ")).toBe("typescript");
     expect(createCodeEditorLanguageExtension("text")).toEqual([]);

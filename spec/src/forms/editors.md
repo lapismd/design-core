@@ -25,7 +25,7 @@ Editor families separate language or review behavior from the Mira-owned CodeMir
 
 ### Acceptance details
 
-- The public boundary is `@lapismd/design-core/forms`.
+- The public boundary is `@lapismd/design-core/forms`, and its language aliases MUST include `sql` and `sqlite` through the CodeMirror SQL parser.
 - Mira MUST resolve from npm at `~0.2.0` without sibling, `link:`, or `file:` sources.
 - Design Core MUST NOT declare an aggregate `codemirror` runtime dependency.
 - The catalog MUST demonstrate the family’s supported states without introducing a second runtime contract.
